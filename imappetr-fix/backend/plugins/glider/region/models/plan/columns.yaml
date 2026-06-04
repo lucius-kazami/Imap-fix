@@ -1,0 +1,4 @@
+columns:
+    title:
+        label: 'Провайдеры - планы'
+        type: text

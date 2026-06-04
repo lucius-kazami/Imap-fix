@@ -1,0 +1,22 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+
+filter: config_filter.yaml
+
+columns:
+    name:
+        label: Название
+        searchable: true
+    region_id:
+        label: Район
+        relation: region
+        select: title
+        searchable: true
+        sortable: true
+    kato:
+        label: КАТО
+        searchable: true
+    updated_at:
+        label: Изменено

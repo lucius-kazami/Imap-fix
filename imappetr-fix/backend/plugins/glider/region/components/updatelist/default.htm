@@ -1,0 +1,43 @@
+<div id="cube-loader">
+    <div class="align-items-center caption d-flex h-100">
+        <div class="cube-loader">
+            <div class="cube loader-1"></div>
+            <div class="cube loader-2"></div>
+            <div class="cube loader-4"></div>
+            <div class="cube loader-3"></div>
+        </div>
+    </div>
+</div>
+<div class="row">
+
+
+    <div class="col-xga-9 col-xl-9 col-lg-9 col-md-9 order-sm-0 order-1">
+
+        <h2>{{ 'Список изменений'|_ }}</h2>
+
+
+    </div>
+    <div class="col-xga-3 col-xl-3 col-lg-3 col-md-3 order-sm-1 order-0">
+        <button class="btn close navbar-toggle" onclick="$('#info').css('left', '-100vw');">{{ 'Закрыть'|_ }}</button>
+    </div>
+</div>
+
+<div class="information pr-5">
+
+
+    <ul>
+        {% for vilage in __SELF__.updateList %}
+        <!--<a class="list-group-item active" data-toggle="offcanvas" data-target="#info" href="#">Мухтубаев Тілек Қайырғалиұлы</a>-->
+        <li> <a class="" href="#" id="vil_{{ vilage.id }}"
+           onmousemove="overVilage('vil_{{ vilage.id }}')"
+           onmouseleave="leaveVilage('vil_{{ vilage.id }}')"
+           data-request-complete="$('#info').css('left', '0');"
+           data-request-data="vilage: {{ vilage.id }}"
+           data-request="onVilageInfo"
+           data-request-loading="#cube-loader"
+           data-request-update="info: '#info_container'"
+        >{{ vilage.name }}</a></li>
+        {% endfor %}
+
+    </ul>
+</div>

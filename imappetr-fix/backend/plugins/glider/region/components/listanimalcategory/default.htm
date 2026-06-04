@@ -1,0 +1,108 @@
+<div id="accordion_animal" role="tablist" aria-multiselectable="true">
+
+    <div class="panel panel-default">
+
+        <strong class="mb-2 mt-2 d-block">{{ 'Виды'|_ }}</strong>
+
+
+
+        {% if listAnimalCategory %}
+
+            {% for animalcategory in listAnimalCategory %}
+
+                <div class="panel-heading" role="tab" id="animalcat_{{ animalcategory.id }}">
+
+                    <a class="collapsed list-group-item rounded-0"
+
+                       data-toggle="collapse"
+
+                       aria-expanded="false"
+
+                       href="#animalcat_{{ animalcategory.id }}_collapse" aria-expanded="false"
+
+                       aria-controls="collapse_{{ cat.id }}">{{ animalcategory.title }}</a>
+
+                </div>
+
+                <div id="animalcat_{{ animalcategory.id }}_collapse"
+
+                     class="panel-collapse collapse "
+
+                     role="tabpanel"
+
+                     aria-labelledby="animalcat_{{ animalcategory.id }}">
+
+                    {% for animal in animalcategory.genus %}
+
+                    <a href="#" class="list-group-item rounded-0"
+
+                       data-request-complete="$('#info').css('left', '0');"
+
+                       data-request-data="animal: {{ animal.id }}"
+
+                       data-request="onMonumentInfo"
+
+                       data-request-loading="#cube-loader"
+
+                       data-request-update="info: '#info_container'"
+
+                    >{{ animal.title }}</a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    </div>
+
+    <div class="panel panel-default">
+
+        <strong class="mb-2 mt-2 d-block">{{ 'Места обитания'|_ }}</strong>
+
+
+
+        {% if listHabitat %}
+
+        {% for hcategory in listHabitat %}
+
+        <div class="panel-uncollapse">
+
+            <a id="hab_{{ hcategory.id }}"
+
+               class="collapsed list-group-item rounded-0 toggle"
+
+               onmousemove="overHabitat('hab_{{ hcategory.id }}')"
+
+               onmouseleave="leaveHabitat('hab_{{ hcategory.id }}')"
+
+               data-request-complete="$('#info').css('left', '0');"
+
+               data-request-data="habitat: {{ hcategory.id }}"
+
+               data-request="onMonumentInfo"
+
+               data-request-loading="#cube-loader"
+
+               data-request-update="info: '#info_container'"
+
+            >{{ hcategory.title }}</a>
+
+        </div>
+
+
+
+        {% endfor %}
+
+        {% endif %}
+
+
+
+    </div>
+
+</div>
+
+
+

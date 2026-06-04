@@ -1,0 +1,69 @@
+@use '../vars' as *;
+
+.navbar {
+	--link-hover-color: var(--color-1);
+}
+.navbar-nav {
+	display: flex;
+}
+.nav-item {
+	list-style: none;
+}
+
+.navbar-toggler-def {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	width: 30px;
+	height: 20px;
+	cursor: pointer;
+	position: relative;
+	background: none;
+	padding: 0;
+	border: 0;
+	span {
+		width: 100%;
+		height: 1px;
+		background-color: var(--color-1);
+		position: absolute;
+		top: calc(50% - 1px);
+		left: 0;
+		right: 0;
+		transition: 0.2s;
+		&:nth-child(1) {
+			top: 0;
+		}
+		&:nth-child(3) {
+			top: calc(100% - 1px);
+		}
+	}
+	&:not(.collapsed) {
+		span {
+			&:nth-child(2) {
+				width: 0;
+			}
+			&:nth-child(1), &:nth-child(3) {
+				top: calc(50% - 1px);
+			}
+			&:nth-child(1) {
+				transform: rotate(-45deg);
+			}
+			&:nth-child(3) {
+				transform: rotate(45deg);
+			}
+		}
+	}
+}
+
+
+@each $grid, $grid-width in $grids {
+	.navbar-expand-#{$grid} {
+		@media (max-width: ($grid-width + 1px)) {
+			.collapse {
+				&:not(.show) {
+					display: none !important;
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,53 @@
+<?php if ($this->previewMode && !$value): ?>
+
+<span class="form-control"><?= e(trans('backend::lang.form.preview_no_media_message')) ?></span>
+
+<?php else: ?>
+
+<div
+        id="<?= $this->getId() ?>"
+        class="field-mediafinder style-image-single is-image <?= $value ? 'is-populated' : '' ?> <?= $this->previewMode ? 'is-preview' : '' ?>"
+        data-control="imagebox"
+        data-thumbnail-width="<?= $imageWidth ?: '0' ?>"
+        data-thumbnail-height="<?= $imageHeight ?: '0' ?>"
+        data-config-handler="<?= $this->getEventHandler('onLoadAttachmentConfig') ?>"
+>
+
+    <!-- Find Button -->
+    <a href="javascript:;" class="find-button">
+        <span class="find-button-icon oc-icon-image"></span>
+    </a>
+
+    <!-- Existing value -->
+    <div class="find-object">
+        <div class="icon-container" data-path="<?= $imageUrl ?>">
+            <img data-find-image src="<?= $imageUrl ?>" alt="" />
+        </div>
+        <div class="info">
+            <h4 class="filename">
+                <span data-find-file-name><?= $alt ?></span>
+                <a href="javascript:;" class="find-remove-button">
+                    <i class="icon-times"></i>
+                </a>
+            </h4>
+        </div>
+    </div>
+
+    <!-- Data locker -->
+    <input
+            type="hidden"
+            name="<?= $field->getName() ?>[path]"
+            id="<?= $field->getId() ?>-path"
+            value="<?= e($value) ?>"
+            data-find-value
+    />
+    <input
+            type="hidden"
+            name="<?= $field->getName() ?>[alt]"
+            id="<?= $field->getId() ?>-alt"
+            value="<?= e($alt) ?>"
+            data-find-value-alt
+    />
+</div>
+
+<?php endif ?>

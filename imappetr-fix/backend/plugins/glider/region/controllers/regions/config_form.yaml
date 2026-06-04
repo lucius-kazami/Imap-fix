@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Region
+
+# Model Form Field configuration
+form: $/glider/region/models/region/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\Region
+
+# Default redirect location
+defaultRedirect: glider/region/regions
+
+# Create page
+create:
+    title: Создание района
+    redirect: glider/region/regions/update/:id
+    redirectClose: glider/region/regions
+
+# Update page
+update:
+    title: Редактирование района
+    redirect: glider/region/regions
+    redirectClose: glider/region/regions
+
+# Preview page
+preview:
+    title: Просмотр района

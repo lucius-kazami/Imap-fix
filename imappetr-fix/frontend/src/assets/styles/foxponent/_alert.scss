@@ -1,0 +1,57 @@
+@use '../vars' as *;
+
+.coco {
+    width: #{$coco};
+}
+.alert {
+    --alert-bg: transparent;
+    --alert-padding-x: 1rem;
+    --alert-padding-y: 1rem;
+    --alert-margin-bottom: 1rem;
+    --alert-color: inherit;
+    --alert-border-color: transparent;
+    --alert-border: 1px solid var(--alert-border-color);
+    --alert-border-radius: var(--border-radius);
+    --alert-link-color: inherit;
+    position: relative;
+    padding: var(--alert-padding-y) var(--alert-padding-x);
+    margin-bottom: var(--alert-margin-bottom);
+    color: var(--alert-color);
+    background-color: var(--alert-bg);
+    border: var(--alert-border);
+    border-radius: var(--alert-border-radius);
+    ul {
+        text-align: left;
+    }
+}
+
+.alert-danger {
+    --alert-color: var(--color-alert);
+    --alert-bg: color-mix(in srgb, var(--color-back), var(--color-alert) 25%);
+    --alert-border-color: var(--color-alert);
+    --alert-link-color: var(--color-alert);
+}
+.alert-success {
+    --alert-color: var(--color-green);
+    --alert-bg: color-mix(in srgb, var(--color-back), var(--color-green) 25%);
+    --alert-border-color: var(--color-green);
+    --alert-link-color: var(--color-green);
+}
+.alert-outline {
+    --alert-bg: var(--color-back);
+}
+
+.alert-close {
+    color: var(--alert-color);
+    position: absolute;
+    background: none;
+    border: 0;
+    top: calc(1 * var(--alert-padding-y));
+    right: calc(0.5 * var(--alert-padding-x));
+    font-size: 0;
+    &::before {
+        font-family: "icomoon";
+        content: "\e90f";
+        font-size: 1rem;
+    }
+}

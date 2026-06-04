@@ -1,0 +1,23 @@
+<div data-control="toolbar">
+    <a
+        href="<?= Backend::url('glider/region/typeproviders/create') ?>"
+        class="btn btn-primary oc-icon-plus">
+        New Type Provider
+    </a>
+
+    <?php if ($this->user->role->attributes['name'] != 'visitor'): ?>
+    <button
+        class="btn btn-danger oc-icon-trash-o"
+        disabled="disabled"
+        onclick="$(this).data('request-data', { checked: $('.control-list').listWidget('getChecked') })"
+        data-request="onDelete"
+        data-request-confirm="Are you sure you want to delete the selected Type Providers?"
+        data-trigger-action="enable"
+        data-trigger=".control-list input[type=checkbox]"
+        data-trigger-condition="checked"
+        data-request-success="$(this).prop('disabled', 'disabled')"
+        data-stripe-load-indicator>
+        Delete selected
+    </button>
+    <?php endif ?>
+</div>

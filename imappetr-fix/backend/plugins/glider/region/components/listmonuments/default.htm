@@ -1,0 +1,33 @@
+<div id="accordion_mon" role="tablist" aria-multiselectable="true">
+    <div class="panel panel-default">
+        {% if monumentCategories %}
+            {% for cat in monumentCategories %}
+                <div class="panel-heading" role="tab" id="mcat_{{ cat.id }}">
+                    <a class="collapsed list-group-item rounded-0"
+                       data-toggle="collapse"
+                       aria-expanded="false"
+                       href="#mcat_{{ cat.id }}_collapse" aria-expanded="false"
+                       aria-controls="collapse_{{ cat.id }}">{{ cat.title }}</a>
+                </div>
+                <div id="mcat_{{ cat.id }}_collapse"
+                     class="panel-collapse collapse "
+                     role="tabpanel"
+                     aria-labelledby="mcat_{{ cat.id }}">
+                    {% for monument in cat.monuments %}
+                        <a class="list-group-item rounded-0" id="mon_{{ monument.id }}"  href="#"
+                            onmousemove="overMonument('mon_{{ monument.id }}')"
+                            onmouseleave="leaveMonument('mon_{{ monument.id }}')"
+                            data-request-complete="$('#info').css('left', '0');"
+                            data-request-data="monument: {{ monument.id }}"
+                            data-request="onMonumentInfo"
+                            data-request-loading="#cube-loader"
+                            data-request-update="info: '#info_container'"
+                        >{{ monument.title }}</a>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+        {% endif %}
+
+    </div>
+</div>

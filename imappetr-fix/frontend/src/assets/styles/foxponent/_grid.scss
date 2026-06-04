@@ -1,0 +1,104 @@
+@use '../vars' as *;
+
+:root {
+	@media (min-width: $grid-SM-min) {
+		--gridWidthMax: 540px;
+	}
+	@media (min-width: $grid-SM-min) {
+		--gridWidthMax: 720px;
+	}
+	@media (min-width: $grid-LG-min) {
+		--gridWidthMax: 960px;
+	}
+	@media (min-width: $grid-XL-min) {
+		--gridWidthMax: 1140px;
+	}
+	@media (min-width: $grid-XXL-min) {
+		--gridWidthMax: 1360px;
+	}
+	@media (min-width: $grid-XXXL-min) {
+		--gridWidthMax: 1482px;
+	}
+}
+
+.container {
+	width: 100%;
+	max-width: calc(var(--gridWidthMax) + (2 * var(--space-h)));
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--space-h);
+	padding-right: var(--space-h);
+	@media (max-width: $grid-LG) {
+		padding-left: calc(var(--space-h) * 2);
+		padding-right: calc(var(--space-h) * 2);
+	}
+}
+
+.row {
+	width: calc(100% + (2 * var(--space-col-h)));
+	margin-left: calc(-1 * var(--space-col-h));
+	margin-right: calc(-1* var(--space-col-h));
+	display: flex;
+	flex-wrap: wrap;
+}
+.row-nospace {
+	--space-col-h: 0;
+}
+.row-v {
+	row-gap: calc(2 * var(--space-col-h));
+}
+
+.col {
+	width: auto;
+	padding-left: calc(1 * var(--space-col-h));
+	padding-right: calc(1 * var(--space-col-h));
+}
+
+@each $grid, $grid-width in $grids {
+	@for $i from 1 through $col-count {
+		$col-value: if(sass($i == $col-auto): $col-auto; else: $col-width * $i);
+		.col-#{$grid}-#{$i} {
+			width: 100%;
+		}
+	}
+}
+
+@for $i from 1 through $col-count {
+	.col-#{$i} {
+		width: $col-width * $i;
+		padding-left: calc(1 * var(--space-col-h));
+		padding-right: calc(1 * var(--space-col-h));
+	}
+}
+@each $grid, $grid-width in $grids {
+	@for $i from 1 through $col-count {
+		$col-value: if(sass($i == $col-auto): $col-auto; else: $col-width * $i);
+		.col-#{$grid}-#{$i} {
+			padding-left: calc(1 * var(--space-col-h));
+			padding-right: calc(1 * var(--space-col-h));
+			@media (min-width: $grid-width) {
+				width: $col-value;
+			}
+		}
+	}
+	.col-#{$grid}-auto {
+		@media (min-width: $grid-width) {
+			width: $col-auto;
+		}
+	}
+}
+
+$col-persents: (12, 20, 25, 80);
+@each $percent in $col-persents {
+	.col-alt-#{$percent} {
+		width: #{$percent} + '%';
+	}
+	
+	@each $grid, $grid-width in $grids {
+		.col-alt-#{$grid}-#{$percent} {
+			@media (min-width: $grid-width) {
+				width: #{$percent} + '%';
+			}
+		}
+	}
+}

@@ -1,0 +1,17 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    id:
+        label: ID
+        searchable: true
+    title:
+        label: Название
+        searchable: true
+    provider:
+        label: Подключения
+        searchable: true
+    abonents:
+        label: Кол-во абонентов
+        searchable: true

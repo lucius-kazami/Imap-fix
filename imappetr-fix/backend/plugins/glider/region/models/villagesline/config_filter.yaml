@@ -1,0 +1,11 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+
+    category:
+        label: Район
+        modelClass: Glider\Region\Models\Region
+        scope: GetByRegion
+        nameFrom: title

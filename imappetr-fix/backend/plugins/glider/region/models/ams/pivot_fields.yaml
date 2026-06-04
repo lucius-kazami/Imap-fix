@@ -1,0 +1,8 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    pivot[height]:
+        label: Высота мачты
+        span: left
