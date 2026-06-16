@@ -1,0 +1,13 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    title:
+        label: Провайдер
+    communication:
+        label: Тип подключения
+        type: relation
+        select: title
+        emptyOption: нет
+

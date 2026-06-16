@@ -1,0 +1,31 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    title:
+        label: Название
+        span: left
+    description:
+        label: Комментарий
+        type: richeditor
+        span: left
+    provider:
+        label: Подключения
+        type: dropdown
+        options:
+            ТТС: ТТС
+            Казахтелеком : Казахтелеком
+            JusanMobile : JusanMobile
+        span: right
+    abonents:
+        label: Кол-во абонентов
+        type: number
+        span: right
+    web:
+        label: Покрытие сети
+        type: web
+    # color:
+    #    lavel: Цвет
+    #    type: colorpicker
+    #    availableColors: ['#00ffff', '#000000', '#0000ff', '#ffffff', '#808080', '#ffff00', '#800000']

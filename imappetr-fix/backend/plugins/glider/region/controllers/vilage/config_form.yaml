@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Vilage
+
+# Model Form Field configuration
+form: $/glider/region/models/vilage/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\Vilage
+
+# Default redirect location
+defaultRedirect: glider/region/vilage
+
+# Create page
+create:
+    title: Создание поселка
+    redirect: glider/region/vilage/update/:id
+    redirectClose: glider/region/vilage
+
+# Update page
+update:
+    title: Редактирование поселка
+    redirect: glider/region/vilage
+    redirectClose: glider/region/vilage
+
+# Preview page
+preview:
+    title: Просмотр поселка

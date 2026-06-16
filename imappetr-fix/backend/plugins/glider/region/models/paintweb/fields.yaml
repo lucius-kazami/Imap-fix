@@ -1,0 +1,23 @@
+fields:
+    title:
+        label: 'Название сети'
+        type: text
+    description:
+        label: Описание
+        type: richeditor
+        span: full
+    web:
+        label: 'Покрытие сети'
+        type: web
+    color:
+        lavel: Цвет
+        type: colorpicker
+        default: '#0000ff'
+        availableColors:
+            - '#00ffff'
+            - '#000000'
+            - '#0000ff'
+            - '#ffffff'
+            - '#808080'
+            - '#ffff00'
+            - '#800000'

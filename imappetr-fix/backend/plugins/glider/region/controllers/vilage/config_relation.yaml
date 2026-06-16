@@ -1,0 +1,25 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+providers:
+    label: Типы подключений
+    view:
+        list: $/glider/region/models/typeprovider/columns.yaml
+#    manage:
+#        list: $/acme/user/models/role/columns.yaml
+#        form: $/acme/user/models/role/fields.yaml
+
+ams:
+    label: АМС
+    view:
+        list: $/glider/region/models/ams/columns.yaml
+    pivot:
+        form: $/glider/region/models/ams/pivot_fields.yaml
+    manage:
+        list: $/glider/region/models/ams/columns.yaml
+plans:
+    label: Планы
+    view:
+        list: $/glider/region/models/plan/columns.yaml
+        toolbars: add, remove

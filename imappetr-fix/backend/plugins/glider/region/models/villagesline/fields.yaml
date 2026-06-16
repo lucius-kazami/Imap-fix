@@ -1,0 +1,109 @@
+tabs:
+    fields:
+        name:
+            label: Название
+            tab: Информация
+            span: left
+            type: text
+        region:
+            label: Район
+            type: relation
+            nameFrom: title
+            tab: Информация
+            span: right
+        # kato:
+        #     label: КАТО
+        #     type: number
+        #     tab: Информация
+        #     span: left
+        # population:
+        #     label: Население
+        #     tab: Информация
+        #     type: number
+        #     span: right
+        coordinate:
+            label: 'Укажите место на карте'
+            tab: Информация
+            type: line
+        # color:
+        #     availableColors:
+        #         - '#00ffff'
+        #         - '#0000ff'
+        #         - '#ffffff'
+        #         - '#808080'
+        #         - '#ffff00'
+        #         - '#800000'
+        #         - '#00ff00'
+        #         - '#ff0000'
+        #         - '#800080'
+        #         - '#add8e6'
+        #     span: full
+        #     type: colorpicker
+        #     tab: Информация
+        providers:
+            label: Подключения
+            nameFrom: name
+            descriptionFrom: description
+            select: title
+            span: full
+            type: relation
+            tab: 'Подключения провайдеров'
+        # history:
+        #     label: История
+        #     type: richeditor
+        #     tab: История
+        # toponimika:
+        #     label: Топонимика
+        #     type: richeditor
+        #     tab: История
+        images:
+            type: repeater
+            label: Фотогалерея
+            prompt: 'добавить новое фото'
+            tab: История
+            form:
+                fields:
+                    image:
+                        label: Фото
+                        type: boximage
+                        inRepeater: true
+                        imageWidth: 200
+                        imageHeight: 200
+        imagebox_fix:
+            type: imagebox
+            hidden: true
+            tab: Разное
+        # ams:
+        #     label: АМС
+        #     span: full
+        #     path: field_ams
+        #     type: partial
+        #     tab: АМС
+        # plans:
+        #     label: 'Планы на 2022'
+        #     span: left
+        #     type: relation
+        #     select: title
+        #     tab: Планы
+        # facts:
+        #     label: 'Фактическое исполнение планов на 2022'
+        #     nameFrom: name
+        #     descriptionFrom: description
+        #     select: title
+        #     span: right
+        #     type: relation
+        #     tab: Планы
+        # plans2023:
+        #     label: 'Планы на 2023'
+        #     span: left
+        #     type: relation
+        #     select: title
+        #     tab: Планы
+        # facts2023:
+        #     label: 'Фактическое исполнение планов на 2023'
+        #     nameFrom: name
+        #     descriptionFrom: description
+        #     select: title
+        #     span: right
+        #     type: relation
+        #     tab: Планы

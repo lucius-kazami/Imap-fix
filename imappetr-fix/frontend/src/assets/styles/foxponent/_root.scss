@@ -1,0 +1,48 @@
+@use '../vars' as *;
+
+:root {
+	--body-font-size: 16px;
+	--body-font-family: "Nunito Sans", sans-serif;
+	--font-icon: 'icomoon';
+	--h-font-family: "Nunito Sans", sans-serif;
+
+	--space: 1rem;
+	--space-h: var(--space);
+	--space-col-h: var(--space-h);
+	--space-v: var(--space-h);
+
+	--grid-width-max: 100%;
+
+	--border-radius: 3px;
+	
+	--header-height: 6.25em;
+	--header-space: 1.25em;
+
+	--sidebar-width: 30%;
+	--sidebar-width-max: 500px;
+
+	@media (max-width: $grid-XXXL) {
+		--space: 0.875rem;
+	}
+	@media (max-width: $grid-XXL) {
+		--space: 0.75rem;
+	}
+	@media (max-width: $grid-XL) {
+		--space: 0.5rem;
+	}
+	@media (max-width: $grid-LG) {
+		--header-height: 5rem;
+	}
+	@media (max-width: $grid-MD) {
+		--header-height: 3rem;
+	}
+}
+
+html._scrolled,
+html.view-routes,
+html.view-places {
+	&:root {
+		--header-height: 4em;
+		--header-space: 0.75em;
+	}
+}

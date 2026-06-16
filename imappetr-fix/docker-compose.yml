@@ -1,0 +1,90 @@
+version: '3'
+services:
+    nginx:
+      container_name: imap-nginx-service
+      image: nginx:alpine
+      volumes:
+        - "./software/nginx/default.conf:/etc/nginx/conf.d/default.conf"
+        - "./backend:/workspace"
+      ports:
+        - "12001:80"
+      restart: always
+      depends_on:
+        - backend
+      links:
+        - backend
+    
+    backend:
+      container_name: imap-backend-service
+      image: erixest/p7.4-october1.1-all
+      restart: always
+      volumes:
+        - "./backend:/workspace"
+        - "./backend/.env:/workspace/.env"
+        - ./software/nginx/unit.json:/docker-entrypoint.d/unit.json
+      depends_on:
+        - pgsql
+      environment:
+        - ACCESS_URL=http://127.0.0.1:12001
+        - POSTGRES_DB=${POSTGRES_DB:-laravel}
+        - POSTGRES_USER=${POSTGRES_USER:-laravel}
+        - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-laravel}
+        - APP_DEBUG=${APP_DEBUG:-true}
+        - APP_ENV=${APP_ENV:-local}
+        - APP_URL=[http://127.0.0.1:12001](http://127.0.0.1:12001)
+        - LINK_POLICY=${LINK_POLICY:-insecure}
+        - LOG_CHANNEL=${LOG_CHANNEL:-stderr}
+        - LOG_STDERR_FORMATTER=${LOG_STDERR_FORMATTER:-Monolog\Formatter\JsonFormatter}
+        - DB_HOST=${DB_HOST:-pgsql}
+        - DB_PORT=${DB_PORT:-5432}  
+        - DB_DATABASE=${DB_DATABASE:-laravel}
+        - DB_USERNAME=${DB_USERNAME:-laravel}
+        - DB_PASSWORD=${DB_PASSWORD:-laravel}
+        - VUE_APP_BACK_URL=http://localhost:12001/
+      links:
+        - pgsql
+    frontend:
+      container_name: imap-frontend-service
+      build:
+        context: ./frontend
+        target: dev-stage
+      restart: always
+      command: yarn run dev
+      # command: yarn install && yarn run serve
+      # command: npm run serve
+      volumes:
+        - ./frontend:/src
+        - /src/node_modules
+      ports:
+        - 12002:8080
+      environment:
+        - VITE_BACK_URL=http://127.0.0.1:12001
+        - VITE_MEDIA_BASE_URL=http://127.0.0.1:12001/storage/app/media
+        - CHOKIDAR_USEPOLLING=true
+        - WATCHPACK_POLLING=true
+      stdin_open: true
+      tty: true
+    
+        
+    pgsql:
+      container_name: imap-postgres-service
+      image: postgres:15.3-alpine3.18
+      ports:
+        - 5432:5432
+      restart: always
+      environment:
+        POSTGRES_DB: ${POSTGRES_DB:-laravel}
+        POSTGRES_USER: ${POSTGRES_USER:-laravel}
+        POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-laravel}
+        PGDATA: "/var/lib/postgresql/data/pgdataexecutor"
+      volumes:
+        - './database:/var/lib/postgresql/data'  
+    
+    adminer:
+      container_name: Adminer
+      image: adminer
+      restart: always
+      ports:
+      - "12003:8080"
+
+

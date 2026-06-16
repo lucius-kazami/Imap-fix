@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Type Communication
+
+# Model Form Field configuration
+form: $/glider/region/models/typecommunication/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\TypeCommunication
+
+# Default redirect location
+defaultRedirect: glider/region/typecommunications
+
+# Create page
+create:
+    title: Create Type Communication
+    redirect: glider/region/typecommunications/update/:id
+    redirectClose: glider/region/typecommunications
+
+# Update page
+update:
+    title: Edit Type Communication
+    redirect: glider/region/typecommunications
+    redirectClose: glider/region/typecommunications
+
+# Preview page
+preview:
+    title: Preview Type Communication

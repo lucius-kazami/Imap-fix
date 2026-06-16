@@ -1,0 +1,10 @@
+title: Reorder Categories
+
+# Attribute name
+nameFrom: title
+
+# Model Class name
+modelClass: Glider\Region\Models\Ams
+
+toolbar:
+  buttons: reorder_toolbar

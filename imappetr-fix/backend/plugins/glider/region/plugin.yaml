@@ -1,0 +1,6 @@
+plugin:
+    name: 'glider.region::lang.plugin.name'
+    description: 'glider.region::lang.plugin.description'
+    author: Mikhail Kapustin
+    icon: icon-globe
+    homepage: ''

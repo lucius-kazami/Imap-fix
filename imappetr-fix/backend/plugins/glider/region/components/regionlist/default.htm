@@ -1,0 +1,32 @@
+<div id="accordion_reg" role="tablist" aria-multiselectable="true">
+    <div class="panel panel-default">
+        {% for region in regions %}
+            <div class="panel-heading" role="tab" id="reg_{{ region.id }}">
+                <a class="collapsed list-group-item rounded-0"
+                   data-toggle="collapse"
+                   href="#reg_{{ region.id }}_collapse"
+                   aria-expanded="false"
+                   aria-controls="reg_{{ region.id }}_collapse"
+                   onmousemove="overRegion('reg_{{ region.id }}')"
+                   onmouseleave="leaveRegion('reg_{{ region.id }}')">{{ region.title }}</a>
+            </div>
+        {% if region.vilage %}
+            <div id="reg_{{ region.id }}_collapse" class="panel-collapse collapse" role="tabpanel" aria-labelledby="reg_{{ region.id }}">
+                {% for vilage in region.vilage %}
+                    <!--<a class="list-group-item active" data-toggle="offcanvas" data-target="#info" href="#">Мухтубаев Тілек Қайырғалиұлы</a>-->
+                <a class="list-group-item rounded-0 village_item" href="#" id="vil_{{ vilage.id }}"
+                       onmousemove="overVilage('vil_{{ vilage.id }}')"
+                       onmouseleave="leaveVilage('vil_{{ vilage.id }}')"
+                       data-request-complete="$('#info').css('left', '0');"
+                       data-request-data="vilage: {{ vilage.id }}"
+                       data-request="onVilageInfo"
+                       data-request-loading="#cube-loader"
+                       data-request-update="info: '#info_container'"
+                    >{{ vilage.name }}</a>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+

@@ -1,0 +1,3 @@
+<?php if ($this->user->role->attributes['name'] != 'visitor'): ?>
+    <?= $this->relationRender('ams') ?>
+<?php endif ?>

@@ -1,0 +1,25 @@
+<?php namespace Glider\Region\Updates;
+
+use Schema;
+use October\Rain\Database\Updates\Migration;
+
+class BuilderTableCreateGliderRegionVillagesPlans2023 extends Migration
+{
+    public function up()
+    {
+        Schema::create('glider_region_villages_plans2023', function($table)
+        {
+            $table->engine = 'InnoDB';
+            $table->increments('id')->unsigned();
+            $table->integer('vilage_id');
+            $table->integer('plan_id');
+            $table->timestamp('created_at')->nullable();
+            $table->timestamp('updated_at')->nullable();
+        });
+    }
+    
+    public function down()
+    {
+        Schema::dropIfExists('glider_region_villages_plans2023');
+    }
+}

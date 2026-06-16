@@ -1,0 +1,121 @@
+<div id="accordion_person" role="tablist" aria-multiselectable="true">
+    <div id="more250" class="panel-collapse" role="tabpanel" aria-labelledby="no_connection_none_collapse"
+         style="display: flex; align-items: center;" >
+        <a class="list-group-item rounded-0 {% if population == 'more250' %} active-prov {% endif %}" href="#"
+           data-request-data="
+           {% if connection_id %}
+            connection: {{ connection_id }},
+           {% endif %}
+           region: 0{{ region_id_help }}, population: 'more250'"
+           data-request="onPopulationFilter"
+           data-request-update="map: '#map_cnt', personListTab: '#profile'"
+           data-request-loading="#cube-loader"
+        >Население больше 250</a>
+
+    </div>
+    <div id="less250" class="panel-collapse
+{% if population == 'less250' %} active-prov {% endif %}
+" role="tabpanel" aria-labelledby="no_connection_none_collapse"
+         style="display: flex; align-items: center;">
+        <a class="list-group-item rounded-0" href="#"
+           data-request-data="
+           {% if connection_id %}
+            connection: {{ connection_id }},
+           {% endif %}
+           region: 0{{ region_id_help }}, population: 'less250'"
+           data-request="onPopulationFilter"
+           data-request-update="map: '#map_cnt', personListTab: '#profile'"
+           data-request-loading="#cube-loader"
+        >Население меньше 250</a>
+
+    </div>
+    <div id="none250" class="panel-collapse" role="tabpanel" aria-labelledby="no_connection_none_collapse"
+         style="display: flex; align-items: center;" >
+       <a class="list-group-item rounded-0
+    {% if population == 'none' %} active-prov {% endif %}
+"
+          data-request-data="
+           {% if connection_id %}
+            connection: {{ connection_id }},
+           {% endif %}
+           region: 0{{ region_id_help }}, population: 'none'"
+          data-request="onPopulationFilter"
+          data-request-update="map: '#map_cnt', personListTab: '#profile'"
+          data-request-loading="#cube-loader"
+       >Любое население</a>
+
+    </div>
+
+    {% for category in typeConnections %}
+        <div class="panel-heading" role="tab" id="typeConn_{{ category.id }}">
+            <a class="collapsed list-group-item rounded-0"
+               data-toggle="collapse"
+               href="#typeConn_{{ category.id }}_collapse"
+               aria-expanded="false"
+               aria-controls="typeConn_{{ category.id }}_collapse">{{ category.title }}</a>
+        </div>
+
+
+
+        {% if category.providers %}
+            <div id="typeConn_{{ category.id }}_collapse" class="panel-collapse collapse " role="tabpanel" aria-labelledby="typeConn_{{ category.id }}">
+                {% for prov in category.providers %}
+                <!--<a class="list-group-item active" data-toggle="offcanvas" data-target="#info" href="#">Мухтубаев Тілек Қайырғалиұлы</a>-->
+               <div style="display: flex">
+                <a class="list-group-item rounded-0
+{% if prov.id == con_help %}
+                    active-prov
+                {% endif %}
+" href="#" id="prov_{{ prov.id }}"
+
+                   data-request-data="connection: {{ prov.id }}, region: 0{{ region_id_help }}"
+                   data-request="onConnectionFilter"
+                   data-request-loading="#cube-loader"
+                   data-request-update="map: '#map_cnt', personListTab: '#profile'"
+                >{{ prov.title }}</a><span>{{ CountVilages[prov.id] }}</span>
+               </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endfor %}
+    <div class="panel panel-default">
+
+        <div id="connection_none_collapse" class="panel-collapse" role="tabpanel" aria-labelledby="connection_none"
+             style="display: flex; align-items: center;"
+        >
+            <a class="list-group-item rounded-0
+
+                {% if havent_pokr %}
+                    active-prov
+                {% endif %}
+" href="#"
+               data-request-data="connection: 0, region: 0{{ region_id_help }}"
+               data-request="onConnectionFilter"
+               data-request-update="map: '#map_cnt', personListTab: '#profile'"
+               data-request-loading="#cube-loader"
+            >
+                {% if havent_pokr %}
+                <strong> Нет покрытия</strong>
+                {% else %}
+                Нет покрытия
+                {% endif %}
+               </a><span>{{ CountVilagesNoInternet }}</span>
+        </div>
+
+        <div id="no_connection_none_collapse" class="panel-collapse" role="tabpanel" aria-labelledby="no_connection_none_collapse"
+             style="display: flex; align-items: center;"
+        >
+            <a class="list-group-item rounded-0" href="#"
+               data-request-data="region: 0{{ region_id_help }}"
+               data-request="onConnectionFilter"
+               data-request-update="map: '#map_cnt', personListTab: '#profile'"
+               data-request-loading="#cube-loader"
+            >Показать все</a>
+        </div>
+        </div>
+</div>
+
+
+
+
+

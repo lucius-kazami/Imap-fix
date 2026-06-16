@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Villages Line
+
+# Model Form Field configuration
+form: $/glider/region/models/villagesline/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\VillagesLine
+
+# Default redirect location
+defaultRedirect: glider/region/villagesline
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: glider/region/villagesline/update/:id
+    redirectClose: glider/region/villagesline
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: glider/region/villagesline
+    redirectClose: glider/region/villagesline
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

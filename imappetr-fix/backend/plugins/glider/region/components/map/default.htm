@@ -1,0 +1,796 @@
+<!-- <style>
+    #map {
+        width: 100%; height: 100%;
+    }
+</style>
+<div id="map"></div>
+
+<script type="text/javascript">
+    ymaps.ready(init);
+
+    var regions =[];
+    {% if regionsCoord %}
+    {% for region in regionsCoord %}
+    temp = {
+        id:            '{{ region.id }}',
+        id_db:         '{{ region.id_db }}',
+        coordinates:   '{{ region.coordinates }}',
+        name:          '{{ region.name }}',
+    }
+    regions.push(temp);
+    {% endfor %}
+    {% endif %}
+
+    var vilages =[];
+    {% if vilagesCoord %}
+    {% for vilage in vilagesCoord %}
+    temp = {
+        id:            '{{ vilage.id }}',
+        id_db:         '{{ vilage.id_db }}',
+        coordinates:   '{{ vilage.coordinates }}',
+        name:          '{{ vilage.name }}',
+        icon:           '{{ vilage.icon }}'
+    }
+    vilages.push(temp);
+    {% endfor %}
+    {% endif %}
+    	console.log()
+    var persons = [];
+    {% if mapPersons %}
+    {% for mapPerson in mapPersons %}
+    var personVilages = [];
+    {% for vil in mapPerson.vilage  %}
+    personVilages.push({{ vil['id'] }});
+    {% endfor %}
+    var temp = {
+        id:            '{{ mapPerson.id }}',
+        vilages:       personVilages
+    }
+    persons.push(temp);
+    {% endfor %}
+    {% endif %}
+
+    var monuments = [];
+    {% if monumentsCoord %}
+    {% for monument in monumentsCoord %}
+    var temp = {
+        id:             '{{ monument.id }}',
+        id_db:          '{{ monument.id_db }}',
+        type:           '{{ monument.type }}',
+        coordinates:    '{{ monument.coordinates }}',
+        title:          '{{ monument.title }}'
+    }
+    monuments.push(temp);
+    {% endfor %}
+    {% endif %}
+
+    var habitats = [];
+    {% if habitatCoords %}
+    {% for habitat in habitatCoords %}
+    var temp = {
+        id:             '{{ habitat.id }}',
+        id_db:          '{{ habitat.id_db }}',
+        type:           '{{ habitat.type }}',
+        coordinates:    '{{ habitat.coordinates }}',
+        title:          '{{ habitat.title }}'
+    }
+    habitats.push(temp);
+    {% endfor %}
+    {% endif %}
+
+
+    function init() {
+        myMap = new ymaps.Map("map", {
+            center: [50.417775934855285, 51.67726110815313],
+            zoom: 7,
+            controls: ['zoomControl', 'typeSelector']
+        });
+        // search and set coordinates in map
+        $('.village_item').off()
+        $('.village_item').click(function() {
+            var g = $(this).attr('id')
+
+            var cityId = vilages.filter(function(val) {
+                return val.id_db == g;
+            })[0];
+
+            myMap.setCenter(cityId.coordinates.split(','), 10);
+        })
+        for (var i = 0; i<regions.length; i++) {
+            var coord = regions[i].coordinates;
+            var arr_coord = coord.split(';', coord.split(';').length - 1);
+            var fin_arr = [arr_coord.map(function (coord_in) {
+                var temp = coord_in.split(',');
+                return [+temp[0], +temp[1]];
+            })];
+
+            var myPolygon = new ymaps.GeoObject({
+                geometry: {
+                    type: "Polygon",
+                    coordinates: fin_arr
+                }
+                , properties: {
+                    hintContent: regions[i].name
+                }
+            }, {
+                zIndexHover: 999,
+                fillColor: '#84c197',
+                opacity: 0.5,
+            });
+            myMap.geoObjects.add(myPolygon);
+        }
+
+        for (var i = 0; i<habitats.length; i++)
+        {
+            var hab = habitats[i];
+            if (hab.type == '0')
+            {
+                var coord=hab.coordinates;
+                var arr_coord = coord.split(',');
+                var myGeoObject = new ymaps.GeoObject({
+                    // Описание геометрии.
+                    geometry: {
+                        type: "Point",
+                        coordinates: arr_coord
+                    },
+                    // Свойства.
+                    properties: {
+                        hintContent: hab.title
+                    }
+                }, {
+                    zIndexHover: 999,
+                    preset:     'islands#blueZooIcon',
+                    iconColor: '#e7dc4d'
+                });
+                myMap.geoObjects.add(myGeoObject);
+            }
+            else {
+                var coord = hab.coordinates;
+                var arr_coord = coord.split(';', coord.split(';').length - 1);
+                var fin_arr = [arr_coord.map(function (coord_in) {
+                    var temp = coord_in.split(',');
+                    return [+temp[0], +temp[1]];
+                })];
+                var myPolygon = new ymaps.GeoObject({
+                    geometry: {
+                        type: "Polygon",
+                        coordinates: fin_arr
+                    }
+                    , properties: {
+                        // Содержимое балуна.
+                        hintContent: hab.title
+                    }
+
+                }, {
+                    fillColor: '#ffa608',
+                    opacity: 0.5,
+                });
+
+                (function (myPolygon, obj) {
+                    myPolygon.events.add('click', function () {
+                        $('#'+ obj.id_db).trigger('click');
+                    });
+                })(myPolygon, hab);
+                myMap.geoObjects.add(myPolygon);
+            }
+
+        }
+
+
+
+        clusterer = new ymaps.Clusterer({
+
+            /**
+
+             * Через кластеризатор можно указать только стили кластеров,
+
+             * стили для меток нужно назначать каждой метке отдельно.
+
+             * @see https://api.yandex.ru/maps/doc/jsapi/2.1/ref/reference/option.presetStorage.xml
+
+             */
+
+            preset: 'islands#invertedBlueClusterIcons',
+
+            iconColor: '#3399FF',
+
+            /**
+
+             * Ставим true, если хотим кластеризовать только точки с одинаковыми координатами.
+
+             */
+
+            groupByCoordinates: false,
+
+            /**
+
+             * Опции кластеров указываем в кластеризаторе с префиксом "cluster".
+
+             * @see https://api.yandex.ru/maps/doc/jsapi/2.1/ref/reference/ClusterPlacemark.xml
+
+             */
+
+            clusterDisableClickZoom: false,
+
+            clusterHideIconOnBalloonOpen: false,
+
+            geoObjectHideIconOnBalloonOpen: false
+
+        });
+
+
+
+        for (var i = 0; i<vilages.length; i++)
+
+        {
+
+            var vil = vilages[i];
+
+
+
+            var coord=vilages[i].coordinates;
+
+
+
+            var temp = coord.split(',');
+
+            var arr_coord = [+temp[0], +temp[1]];
+
+            //        myGeoObject = new ymaps.GeoObject({
+            //            // Описание геометрии.
+            //            geometry: {
+            //                type: "Point",
+            //                coordinates: arr_coord
+            //            },
+            //
+            //            // Свойства.
+            //             properties: {
+            //            //     // Контент метки.
+            // //                iconContent: 'http://cdn.onlinewebfonts.com/svg/download_46284.png',
+            //                 hintContent: vilages[i].name
+            //             }
+            //        }, {
+            //            // Опции.
+            //            // Иконка метки будет растягиваться под размер ее содержимого.
+            //              preset: 'islands#blueGovernmentIcon',
+            //              iconColor: '#3399FF'
+            //            // Метку можно перемещать.
+            //        });
+
+            {% if type_map == 'default' %}
+            let iconImageHref = '/themes/bilim/assets/img/icon/' + vilages[i].icon + '.png'
+            let iconImageSize = [99, 61]
+            let iconImageOffset = [-35, -40]
+            let iconContentOffset = [0, 63]
+            {% endif %}
+
+            {% if type_map == 'ams' %}
+            let iconImageHref = '/get_icon'
+            let iconImageSize = [99, 61]
+            let iconImageOffset = [-35, -40]
+            let iconContentOffset = [0, 63]
+            {% endif %}
+
+            {% if type_map == 'plan' %}
+            // let iconImageHref = '/get_plan_icon'
+            let iconImageHref = '/themes/bilim/assets/img/icon/' + vilages[i].icon + '.png'
+            let iconImageSize = [25, 30]
+            let iconImageOffset = [0, 0]
+            let iconContentOffset = [0, 30]
+            {% endif %}
+
+            var myGeoObject = new ymaps.Placemark(arr_coord, {
+                iconCaption: vilages[i].name,
+                hintContent: vilages[i].name,
+                iconContent: vilages[i].name.replace('с. ', 'с.'),
+            }, {
+                iconLayout: 'default#imageWithContent',
+                iconImageHref,
+                iconImageSize,
+                iconImageOffset,
+                iconContentOffset
+            });
+
+
+            //ee(myGeoObject, vil);
+
+            (function (myGeoObject, obj) {
+
+                myGeoObject.events.add('click', function () {
+
+                    $('#'+ obj.id_db).trigger('click');
+
+                });
+
+            })(myGeoObject, vil);
+
+
+
+            clusterer.add(myGeoObject);
+
+
+
+        }
+
+        myMap.geoObjects.add(clusterer);
+
+
+
+        clustererm = new ymaps.Clusterer({
+
+            /**
+
+             * Через кластеризатор можно указать только стили кластеров,
+
+             * стили для меток нужно назначать каждой метке отдельно.
+
+             * @see https://api.yandex.ru/maps/doc/jsapi/2.1/ref/reference/option.presetStorage.xml
+
+             */
+
+            preset: 'islands#invertedYellowClusterIcons',
+
+
+
+            /**
+
+             * Ставим true, если хотим кластеризовать только точки с одинаковыми координатами.
+
+             */
+
+            groupByCoordinates: false,
+
+            /**
+
+             * Опции кластеров указываем в кластеризаторе с префиксом "cluster".
+
+             * @see https://api.yandex.ru/maps/doc/jsapi/2.1/ref/reference/ClusterPlacemark.xml
+
+             */
+
+            clusterDisableClickZoom: false,
+
+            clusterHideIconOnBalloonOpen: false,
+
+            geoObjectHideIconOnBalloonOpen: false
+
+        });
+
+        for (var i = 0; i<monuments.length; i++)
+
+        {
+
+            var mon = monuments[i];
+
+
+
+            if (mon.type == '0')
+
+            {
+
+
+
+                var coord=mon.coordinates;
+
+                var temp = coord.split(',');
+
+                var arr_coord = [+temp[0], +temp[1]];
+
+                var myGeoObject = new ymaps.GeoObject({
+
+                    // Описание геометрии.
+
+                    geometry: {
+
+                        type: "Point",
+
+                        coordinates: arr_coord
+
+                    },
+
+                    // Свойства.
+
+                    properties: {
+
+                        //     // Контент метки.
+
+                        //     iconContent: '',
+
+                        hintContent: mon.title
+
+                    }
+
+                }, {
+
+                    // Опции.
+
+                    // Иконка метки будет растягиваться под размер ее содержимого.
+
+                    zIndexHover: 999,
+
+                    preset: 'islands#yellowInfoIcon',
+
+                    iconColor: '#FFCC33'
+
+
+
+
+
+                });
+
+
+
+                (function (myGeoObject, obj) {
+
+
+
+                    myGeoObject.events.add('click', function () {
+
+
+
+                        $('#'+ obj.id_db).trigger('click');
+
+                    });
+
+                })(myGeoObject, mon);
+
+                clustererm.add(myGeoObject);
+
+                myMap.geoObjects.add(clustererm);
+
+            }
+
+            else {
+
+
+
+                var coord = mon.coordinates;
+
+                var arr_coord = coord.split(';', coord.split(';').length - 1);
+
+                var fin_arr = [arr_coord.map(function (coord_in) {
+
+                    var temp = coord_in.split(',');
+
+                    return [+temp[0], +temp[1]];
+
+                })];
+
+                var myPolygon = new ymaps.GeoObject({
+
+                    geometry: {
+
+                        type: "Polygon",
+
+                        coordinates: fin_arr
+
+                    }
+
+                    , properties: {
+
+                        // Содержимое балуна.
+
+
+
+                        hintContent: mon.title
+
+                    }
+
+                }, {
+
+                    fillColor: '#7551ff',
+
+                    opacity: 0.5,
+
+                });
+
+
+
+                (function (myGeoObject, obj) {
+
+
+
+                    myGeoObject.events.add('click', function () {
+
+
+
+                        $('#'+ obj.id_db).trigger('click');
+
+                    });
+
+                })(myGeoObject, mon);
+
+
+
+
+
+                myMap.geoObjects.add(myPolygon);
+
+            }
+
+        }
+
+
+
+
+
+
+
+
+
+
+
+    }
+
+
+
+
+
+
+
+
+
+    function leaveRegion(id)
+
+    {
+
+        for (i=0; i<regions.length; i++) {
+
+            if (regions[i].id_db == id) {
+
+                if (myMap.geoObjects.get(regions[i].id)) {
+
+                    // myMap.geoObjects.get(regions[i].id).options.set({fillColor: '#00ff01', zIndex: 0});
+                    myMap.geoObjects.get(regions[i].id).options.set({fillColor: '#84c197', zIndex: 0});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+    function overRegion(id)
+
+    {
+
+        for (i=0; i<regions.length; i++) {
+
+            if (regions[i].id_db == id) {
+
+                if (myMap.geoObjects.get(regions[i].id)) {
+
+                    myMap.geoObjects.get(regions[i].id).options.set({fillColor: '#ff000e', zIndex: 9999});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+    function leaveVilage(id)
+
+    {
+
+        for (i=0; i<vilages.length; i++) {
+
+            if (vilages[i].id_db == id) {
+
+                if (myMap.geoObjects.get(vilages[i].id)) {
+
+                    myMap.geoObjects.get(vilages[i].id).options.set({iconColor: '#3399FF', zIndex: 0});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+
+
+    }
+
+
+
+    function overVilage(id)
+
+    {
+
+        for (i=0; i<vilages.length; i++) {
+
+            if (vilages[i].id_db == id) {
+
+                if (myMap.geoObjects.get(vilages[i].id)) {
+
+                    myMap.geoObjects.get(vilages[i].id).options.set({iconColor: '#ff001c', zIndex: 9999});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+    function overPerson(id) {
+
+        for (var i = 0; i < persons[id].vilages.length; i++) {
+
+            if (persons[i].id == id) {
+
+                id = i;
+
+                break;
+
+            }
+
+        }
+
+        for (var i = 0; i < persons[id].vilages.length; i++) {
+
+            for (var j = 0; j < vilages.length; j++) {
+
+                if (vilages[j].id_db == 'vil_' + persons[id].vilages[i]) {
+
+                    if (myMap.geoObjects.get(vilages[j].id)) {
+
+                        myMap.geoObjects.get(vilages[j].id).options.set({iconColor: '#ff001c', zIndex: 9999});
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+
+
+    function leavePerson()
+
+    {
+
+        for (var i=0; i<vilages.length; i++) {
+
+
+
+            if (myMap.geoObjects.get(vilages[i].id)) {
+
+                myMap.geoObjects.get(vilages[i].id).options.set({iconColor: '#3399FF', zIndex: 0});
+
+            }
+
+
+
+        }
+
+    }
+
+
+
+    function overMonument(id) {
+
+
+
+        for (var i=0; i<monuments.length; i++) {
+
+            //console.log(id, monuments[i].id_db);
+
+            if (monuments[i].id_db == id) {
+
+                if (myMap.geoObjects.get(monuments[i].id)) {
+
+                    myMap.geoObjects.get(monuments[i].id).options.set({iconColor: '#ff001c', zIndex: 9999});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+    function leaveMonument(id) {
+
+        for (var i=0; i<monuments.length; i++) {
+
+            if (monuments[i].id_db == id) {
+
+                if (myMap.geoObjects.get(monuments[i].id)) {
+
+                    myMap.geoObjects.get(monuments[i].id).options.set({iconColor: '#FFCC33', zIndex: 0});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+    function overHabitat(id) {
+
+        for (i=0; i<habitats.length; i++) {
+
+            if (habitats[i].id_db == id) {
+
+                if (myMap.geoObjects.get(habitats[i].id)) {
+
+                    myMap.geoObjects.get(habitats[i].id).options.set({strokeColor: '#45701e',  strokeWidth: 5, zIndex: 9999});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+    function leaveHabitat(id) {
+
+
+
+        for (var i=0; i<habitats.length; i++) {
+
+            if (habitats[i].id_db == id) {
+
+                if (myMap.geoObjects.get(habitats[i].id)) {
+
+                    myMap.geoObjects.get(habitats[i].id).options.set({strokeColor: '#ffa608',  strokeWidth: 0.5, zIndex: 0});
+
+                }
+
+                break;
+
+            }
+
+        }
+
+    }
+
+
+
+
+
+    function clickVilage(id)
+
+    {
+
+
+
+    }
+
+
+
+</script> -->
