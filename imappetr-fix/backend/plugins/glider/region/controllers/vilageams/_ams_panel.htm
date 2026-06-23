@@ -1,0 +1,211 @@
+<?php if (!$selectedVilage): ?>
+    <div style="color: #999; padding: 40px; text-align: center;">
+        Выберите населённый пункт из списка слева
+    </div>
+<?php else: ?>
+
+<style>
+.ams-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.ams-panel-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+.ams-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+.ams-row select,
+.ams-row input {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 13px;
+}
+.ams-row .ams-remove {
+    cursor: pointer;
+    color: #c0392b;
+    font-size: 18px;
+    text-align: center;
+    user-select: none;
+}
+.ams-col-label {
+    font-size: 11px;
+    color: #999;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.ams-header-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 10px;
+    padding: 0 0 6px 0;
+}
+.ams-add-btn {
+    margin-top: 14px;
+    cursor: pointer;
+    color: #1a73e8;
+    font-size: 13px;
+}
+.ams-save-bar {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+</style>
+
+<div class="ams-panel-header">
+    <h3><?= e($selectedVilage->name) ?></h3>
+    <?php if ($selectedVilage->region): ?>
+        <span style="color:#999; font-size:13px;"><?= e($selectedVilage->region->name) ?></span>
+    <?php endif ?>
+</div>
+
+<form id="amsForm-<?= $selectedVilage->id ?>">
+    <input type="hidden" name="vilage_id" value="<?= $selectedVilage->id ?>">
+
+    <div class="ams-header-row">
+        <div class="ams-col-label">Наименование АМС</div>
+        <div class="ams-col-label">Статус</div>
+        <div class="ams-col-label">Высота мачты</div>
+        <div class="ams-col-label">Координаты</div>
+        <div></div>
+    </div>
+
+    <div id="amsRows-<?= $selectedVilage->id ?>">
+        <?php
+            $existingAms = $selectedVilage->ams; // belongsToMany, with pivot 'height'
+            if ($existingAms->count() === 0):
+        ?>
+            <!-- Нет привязанных АМС — показываем одну пустую строку -->
+            <div class="ams-row" data-row="0">
+                <div>
+                    <select name="ams_id[]">
+                        <option value="">— выбрать АМС —</option>
+                        <?php foreach ($allAms as $ams): ?>
+                            <option value="<?= $ams->id ?>"><?= e($ams->title) ?></option>
+                        <?php endforeach ?>
+                    </select>
+                </div>
+                <div>
+                    <select name="status[]" disabled>
+                        <option value="">— статус —</option>
+                    </select>
+                </div>
+                <div>
+                    <input type="text" name="height[]" placeholder="метры">
+                </div>
+                <div>
+                    <input type="text" name="coordinates[]" placeholder="координаты" disabled>
+                </div>
+                <div class="ams-remove" title="Удалить строку">&times;</div>
+            </div>
+        <?php else: ?>
+            <?php foreach ($existingAms as $i => $ams): ?>
+                <div class="ams-row" data-row="<?= $i ?>">
+                    <div>
+                        <select name="ams_id[]">
+                            <option value="">— выбрать АМС —</option>
+                            <?php foreach ($allAms as $opt): ?>
+                                <option value="<?= $opt->id ?>" <?= $opt->id === $ams->id ? 'selected' : '' ?>><?= e($opt->title) ?></option>
+                            <?php endforeach ?>
+                        </select>
+                    </div>
+                    <div>
+                        <select name="status[]" disabled>
+                            <option value="">— статус —</option>
+                        </select>
+                    </div>
+                    <div>
+                        <input type="text" name="height[]" placeholder="метры" value="<?= e($ams->getOriginal('pivot_height')) ?>">
+                    </div>
+                    <div>
+                        <input type="text" name="coordinates[]" placeholder="координаты" disabled>
+                    </div>
+                    <div class="ams-remove" title="Удалить строку">&times;</div>
+                </div>
+            <?php endforeach ?>
+        <?php endif ?>
+    </div>
+
+    <div class="ams-add-btn" id="amsAddBtn-<?= $selectedVilage->id ?>">
+        + добавить АМС
+    </div>
+
+    <div class="ams-save-bar">
+        <button type="button" class="btn btn-primary" id="saveAmsBtn-<?= $selectedVilage->id ?>">
+            Сохранить
+        </button>
+    </div>
+</form>
+
+<script>
+(function () {
+    var vid       = <?= $selectedVilage->id ?>;
+    var form      = document.getElementById('amsForm-' + vid);
+    var rowsBox   = document.getElementById('amsRows-' + vid);
+    var addBtn    = document.getElementById('amsAddBtn-' + vid);
+    var saveBtn   = document.getElementById('saveAmsBtn-' + vid);
+
+    if (!form) return;
+
+    var amsOptionsHtml = rowsBox.querySelector('select[name="ams_id[]"]').innerHTML;
+
+    function newRowHtml() {
+        return ''
+            + '<div class="ams-row">'
+            + '  <div><select name="ams_id[]">' + amsOptionsHtml + '</select></div>'
+            + '  <div><select name="status[]" disabled><option value="">— статус —</option></select></div>'
+            + '  <div><input type="text" name="height[]" placeholder="метры"></div>'
+            + '  <div><input type="text" name="coordinates[]" placeholder="координаты" disabled></div>'
+            + '  <div class="ams-remove" title="Удалить строку">&times;</div>'
+            + '</div>';
+    }
+
+    addBtn.addEventListener('click', function () {
+        rowsBox.insertAdjacentHTML('beforeend', newRowHtml());
+    });
+
+    rowsBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('.ams-remove');
+        if (!btn) return;
+        var row = btn.closest('.ams-row');
+        if (row) row.remove();
+    });
+
+    saveBtn.addEventListener('click', function () {
+        // Собираем данные вручную как plain объект
+        var amsIds  = [];
+        var heights = [];
+
+        rowsBox.querySelectorAll('.ams-row').forEach(function (row) {
+            var amsSelect = row.querySelector('select[name="ams_id[]"]');
+            var heightInput = row.querySelector('input[name="height[]"]');
+            if (amsSelect) amsIds.push(amsSelect.value);
+            if (heightInput) heights.push(heightInput.value);
+        });
+
+        $.request('onSaveAms', {
+            data: {
+                vilage_id: vid,
+                'ams_id': amsIds,
+                'height': heights
+            },
+            update: { 'ams_panel': '#ams-panel' },
+            loading: $.oc.stripeLoadIndicator
+        });
+    });
+})();
+</script>
+
+<?php endif ?>

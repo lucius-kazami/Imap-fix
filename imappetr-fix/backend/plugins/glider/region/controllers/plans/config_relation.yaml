@@ -1,0 +1,33 @@
+# ===================================
+#  Relation Behavior Config
+# ===================================
+
+vilagesPlans2022:
+    label: 'Населённые пункты (план 2022)'
+    list: $/glider/region/models/vilage/columns.yaml
+    form: $/glider/region/models/vilage/fields.yaml
+
+vilagesFacts2022:
+    label: 'Населённые пункты (факт 2022)'
+    list: $/glider/region/models/vilage/columns.yaml
+    form: $/glider/region/models/vilage/fields.yaml
+
+vilagesPlans2023:
+    label: 'Населённые пункты (план 2023)'
+    list: $/glider/region/models/vilage/columns.yaml
+    form: $/glider/region/models/vilage/fields.yaml
+
+vilagesFacts2023:
+    label: 'Населённые пункты (факт 2023)'
+    list: $/glider/region/models/vilage/columns.yaml
+    form: $/glider/region/models/vilage/fields.yaml
+
+vilagesPlans2024:
+    label: 'Населённые пункты (план 2024)'
+    list: $/glider/region/models/vilage/columns.yaml
+    form: $/glider/region/models/vilage/fields.yaml
+
+vilagesFacts2024:
+    label: 'Населённые пункты (факт 2024)'
+    list: $/glider/region/models/vilage/columns.yaml
+    form: $/glider/region/models/vilage/fields.yaml

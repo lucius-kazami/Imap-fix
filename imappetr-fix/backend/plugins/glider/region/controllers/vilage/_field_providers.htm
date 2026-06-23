@@ -1,0 +1,72 @@
+<div class="providers-accordion">
+    <?php
+    $types = \Glider\Region\Models\TypeCommunication::orderBy('id')->get();
+    $existingIds = $model->providers ? $model->providers->pluck('id')->toArray() : [];
+    ?>
+
+    <?php foreach ($types as $type): ?>
+        <div class="provider-group" style="margin-bottom: 8px; border: 1px solid #ccc;">
+            <button type="button" 
+                    onclick="toggleProviderGroup(this)" 
+                    class="btn btn-block" 
+                    style="background-color: #eee; color: #333; text-align: left; padding: 12px; border: none; border-radius: 0; border-bottom: 1px solid #ccc;">
+                <span class="caret pull-right" style="margin-top: 8px; color: #333; transition: transform 0.3s;"></span>
+                <strong style="font-size: 15px;"><?= e($type->title) ?></strong>
+                
+                <span class="badge" style="margin-left: 10px; background-color: #eee; color: #555; font-size: 11px;">
+                    <?= $type->providers->whereIn('id', $existingIds)->count() ?> выбрано
+                </span>
+            </button>
+            
+            <div class="provider-content" style="display: none; padding: 15px; background: #fff;">
+                <div style="margin-bottom: 10px; font-weight: bold; color: #555; text-transform: uppercase; font-size: 11px; border-bottom: 1px solid #eee; padding-bottom: 5px;">
+                    Провайдеры
+                </div>
+                <div class="row">
+                    <?php foreach ($type->providers as $provider): ?>
+                        <div class="col-xs-6 col-md-4">
+                            <div class="checkbox">
+                                <?php
+                                    // Список заголовков типов, для которых мы хотим обрезать префикс
+                                    $typesThatNeedTrim = ['4G', '3G', '2G', '5G'];
+                                    
+                                    // Проверяем, находится ли текущий тип в этом списке
+                                    if (in_array($type->title, $typesThatNeedTrim)) {
+                                        $fullTitle = $provider->title;
+                                        $spacePos = strpos($fullTitle, ' ');
+                                        $displayName = ($spacePos !== false) ? substr($fullTitle, $spacePos + 1) : $fullTitle;
+                                    } else {
+                                        // Для всех остальных типов (ВОЛС/ADSL, Спутники и т.д.) 
+                                        // выводим полное название без всяких условий
+                                        $displayName = $provider->title;
+                                    }
+                                ?>
+                                <label style="color: #333; font-weight: 500; cursor: pointer;">
+                                    <input type="checkbox" 
+                                        name="Vilage[providers][]" 
+                                        value="<?= $provider->id ?>" 
+                                        <?= in_array($provider->id, $existingIds) ? 'checked' : '' ?>>
+                                    <?= e($displayName) ?>
+                                </label>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<script>
+    function toggleProviderGroup(btn) {
+        var content = btn.nextElementSibling;
+        var caret = btn.querySelector('.caret');
+        if (content.style.display === "none" || content.style.display === "") {
+            content.style.display = "block";
+            caret.style.transform = "rotate(180deg)";
+        } else {
+            content.style.display = "none";
+            caret.style.transform = "rotate(0deg)";
+        }
+    }
+</script>

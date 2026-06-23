@@ -1,0 +1,39 @@
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0;
+    font-size: 0.75em;
+    column-gap: 0.5em;
+    row-gap: 0.5em;
+    margin-top: 0;
+    margin-bottom: 1.875rem;
+    .breadcrumb-item {
+        list-style: none;
+        &.active {
+            .breadcrumb-link {
+                background: color-mix(in srgb, var(--color-base), transparent 90%);
+            }
+        }
+        &:not(.active) {
+            .breadcrumb-link {
+                &[href]:hover {
+                    background: var(--color-1);
+                    color: var(--color-back);
+                    border-color: var(--color-back);
+                    &:active {
+                        scale: 0.96;
+                    }
+                }
+            }
+        }
+        .breadcrumb-link {
+            display: flex;
+            color: var(--color-base-light);
+            padding: 0.5em 1.5em;
+            border-width: 1px;
+            border-style: solid;
+            border-color: var(--color-border);
+            border-radius: 900px;
+        }
+    }
+}

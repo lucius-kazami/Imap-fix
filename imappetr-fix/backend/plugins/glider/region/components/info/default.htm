@@ -1,0 +1,296 @@
+<div id="cube-loader">
+    <div class="align-items-center caption d-flex h-100">
+        <div class="cube-loader">
+            <div class="cube loader-1"></div>
+            <div class="cube loader-2"></div>
+            <div class="cube loader-4"></div>
+            <div class="cube loader-3"></div>
+        </div>
+    </div>
+</div>
+<div class="row">
+
+
+    <div class="col-xga-9 col-xl-9 col-lg-9 col-md-9 order-sm-0 order-1">
+
+        <h2>{{ article_title }}</h2>
+        <h3>{{ vilage.region.title }}</h3>
+        <h4>Население: {{ vilage.population }}</h4>
+
+        {% if article_title_lat %}
+            <h3>{{ article_title_lat|raw }}</h3>
+
+        {% endif %}
+        {% if link %}
+            <a href="{{ link }}">{{ link }}</a>
+        {% endif %}
+    </div>
+    <div class="col-xga-3 col-xl-3 col-lg-3 col-md-3 order-sm-1 order-0">
+        <button class="btn close navbar-toggle" onclick="$('#info').css('left', '-100vw');">{{ 'Закрыть'|_ }}</button>
+    </div>
+</div>
+
+{% if searchResults %}
+<div class="col-xga-7 col-xl-9 col-lg-9 col-md-9 order-sm-0 order-1">
+    <h2>{{ 'Результаты поиска'|_}}</h2>
+    {% if searchResults.regions %}
+    {% set checkRes = true %}
+    <h3>{{ 'Районы'|_ }}</h3>
+    <div class="row">
+
+        {% for region in searchResults.regions %}
+        <div class="col-sm-12">
+            <a href ="#"
+               data-request-complete="$('#info').css('left', '0');"
+               data-request-data="region: {{ region.id }}"
+               data-request="onVilageInfo"
+               data-request-loading="#cube-loader"
+               data-request-update="info: '#info_container'"
+            >
+            {{ region.title }}
+
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if searchResults.vilages %}
+    {% set checkRes = true %}
+    <h3>{{ 'Поселки'|_ }}</h3>
+    <div class="row">
+
+        {% for vilage in searchResults.vilages %}
+        <div class="col-sm-12">
+            <a href ="#"
+                data-request-complete="$('#info').css('left', '0');
+                    myMap.panTo([{{ vilage.coordinate }}], {
+                           flying: true,
+                            checkZoomRange: true,
+                       }
+                    ).then(() => myMap.setZoom(13))
+                "
+                data-request-data="vilage: {{ vilage.id }}"
+                data-request="onVilageInfo"
+                data-request-loading="#cube-loader"
+                data-request-update="info: '#info_container'"
+               >
+            {{ vilage.title }} <br>
+                <i><small>{{ vilage.region }}</small></i>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if searchResults.persons %}
+    {% set checkRes = true %}
+    <h3>{{ 'Общественные деятели'|_ }}</h3>
+    <div class="row">
+
+        {% for person in searchResults.persons %}
+        <div class="col-sm-12">
+            <a href="#"
+               data-request-complete="$('#info').css('left', '0');"
+               data-request-data="person: {{ person.id }}"
+               data-request="onPersonInfo"
+               data-request-loading="#cube-loader"
+               data-request-update="info: '#info_container'">
+                {{ person.title }}
+            </a>
+
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if searchResults.monuments %}
+    {% set checkRes = true %}
+    <h3>{{ 'Монументы'|_ }}</h3>
+    <div class="row">
+
+        {% for monument in searchResults.monuments %}
+        <div class="col-sm-12">
+            <a href="#"
+               data-request-complete="$('#info').css('left', '0');"
+               data-request-data="monument: {{ monument.id }}"
+               data-request="onMonumentInfo"
+               data-request-loading="#cube-loader"
+               data-request-update="info: '#info_container'">
+            {{ monument.title }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if searchResults.animals %}
+    {% set checkRes = true %}
+    <h3>{{ 'Виды'|_ }}</h3>
+    <div class="row">
+
+        {% for animal in searchResults.animals %}
+        <div class="col-sm-12">
+            <a href="#"
+               data-request-complete="$('#info').css('left', '0');"
+               data-request-data="animal: {{ animal.id }}"
+               data-request="onMonumentInfo"
+               data-request-loading="#cube-loader"
+               data-request-update="info: '#info_container'"
+               >
+            {{ animal.title }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    {% if searchResults.habitats %}
+    {% set checkRes = true %}
+    <h3>{{ 'Места обитаний'|_ }}</h3>
+    <div class="row">
+
+        {% for habitat in searchResults.habitats %}
+        <div class="col-sm-12">
+            <a
+                    data-request-complete="$('#info').css('left', '0');"
+                    data-request-data="habitat: {{ habitat.id }}"
+                    data-request="onMonumentInfo"
+                    data-request-loading="#cube-loader"
+                    data-request-update="info: '#info_container'"
+            >
+            {{ habitat.title }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% endif %}
+
+</div>
+    {% if not checkRes %}
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h3>{{ 'Ничего не найдено'|_ }}</h3>
+                    </div>
+                </div>
+
+    {% endif %}
+{% endif %}
+
+<!--<div class="loader">
+    <img src="http://bilim.web-design.kz/themes/bilim/assets/img/loading_big.gif">
+</div>-->
+
+    <div class="information pr-5">
+        {% if mainPhotoSrc %}
+            <img src="{{ mainPhotoSrc }}" alt="{{ mainPhotoAlt }}" class="img-fluid mb-3">
+        {% endif %}
+        {% if birthDate %}
+            <strong class="d-block"><img src="{{ 'assets/img/man.png'|theme }}" alt="" class="icon"> {{ 'Дата рождения:'|_ }} {{ birthDate }}</strong>
+        {% endif %}
+        {% if personVilages %}
+            <strong class="d-block"><img src="{{ 'assets/img/traker.png'|theme }}" alt="" class="icon"> {{ personRegions }}, {{ personVilages }}</strong>
+        {% endif %}
+    {% if artcile_images %}
+        <strong class="d-block mb-3 pl-4"><a href="#gallery" class="anchor">Фотогалерея</a></strong>
+    {% endif %}
+    {% if article_history %}
+        {{ article_history|raw }}
+    {% endif %}
+
+    {% if description %}
+
+        {{ description|raw }}
+        {% endif %}
+
+        {% if habitat %}
+        {{ habitat|raw }}
+        {% endif %}
+
+    {% if article_toponimika %}
+    <div class="desc">
+        <p>Топонимика</p>
+    </div>
+    {{ article_toponimika|raw }}
+    {% endif %}
+    {% if artcile_images %}
+
+    <div id="gallery" class="row">
+        <div class="col-12">
+            <h3>Фотогалерея</h3>
+        </div>
+        {% for image in artcile_images %}
+        <div class="col-xga-3 col-xl-3 col-lg-4 col-md-6 mb-4">
+            <a href="{{ image.image.path }}">
+                <img src="{{ image.image.path }}" alt="" class="img-fluid" title="{{ image.image.alt }}">
+            </a>
+        </div>
+        {% endfor %}
+
+        <script>
+            jQuery('#gallery').photobox('a', { thumbs:true, history:false, thumb:'+ img' });
+        </script>
+    </div>
+    {% endif %}
+
+        {% if arrGenus %}
+            {% for genus in arrGenus %}
+
+
+                    <h4><strong>{{ genus.name }}:</strong></h4>
+                    <table>
+                    {% set count = 1 %}
+                    {% for genusItem in genus.items %}
+                        <tr>
+                            <td>{{ count }}</td>
+                            <td><a href="#"
+                                   data-request-complete="$('#info').css('left', '0');"
+                                   data-request-data="animal: {{ genusItem.id }}"
+                                   data-request="onMonumentInfo"
+                                   data-request-loading="#cube-loader"
+                                   data-request-update="info: '#info_container'">{{ genusItem.genusTitle }}</a></td>
+                            <td>{{ genusItem.genusLat }}</td>
+                        </tr>
+                        {% set count = count + 1 %}
+                    {% endfor %}
+                    </table>
+
+            {% endfor %}
+
+        {% endif %}
+        {% if artcile_providers %}
+        {% set count = 0 %}
+        <ul>
+            {% for provider in artcile_providers %}
+            <li>{{ provider.title }}</li>
+            {% set count = count + 1 %}
+            {% endfor %}
+        </ul>
+            {% if count == 0 %}
+                <span>Нет покрытия</span>
+            {% endif %}
+        {% endif%}
+        {% if ams|length > 0 %}
+            <h4>АМС</h4>
+        <ul>
+            {% for item in ams %}
+            <li>{{ item.title }} - высота {{ item.pivot.height }} метров</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        {% if plans|length > 0 %}
+        <h4>Планы</h4>
+        <ul>
+            {% for item in plans %}
+            <li>{{ item.title }} - {{ item.fact ?? '' }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+<!--
+        <br>
+        <br>
+        {% if vilage.comment %}
+            <h2 class="plan">План развития</h2>
+            {{ vilage.comment|raw }}
+        {% endif %}
+-->
+
+</div>

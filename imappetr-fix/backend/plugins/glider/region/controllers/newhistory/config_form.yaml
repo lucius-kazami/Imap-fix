@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Newhistory
+
+# Model Form Field configuration
+form: $/glider/region/models/newhistory/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\Newhistory
+
+# Default redirect location
+defaultRedirect: glider/region/newhistory
+
+# Create page
+create:
+    title: backend::lang.form.create_title
+    redirect: glider/region/newhistory/update/:id
+    redirectClose: glider/region/newhistory
+
+# Update page
+update:
+    title: backend::lang.form.update_title
+    redirect: glider/region/newhistory
+    redirectClose: glider/region/newhistory
+
+# Preview page
+preview:
+    title: backend::lang.form.preview_title

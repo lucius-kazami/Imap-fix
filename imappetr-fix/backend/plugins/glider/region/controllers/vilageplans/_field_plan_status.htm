@@ -1,0 +1,156 @@
+<?php
+$years = \Glider\Region\Models\VilagePlanStatus::$availableYears;
+$allPlans = \Glider\Region\Models\Plan::orderBy('title')->get();
+$statusesByYear = $model->getPlanStatusesByYear();
+?>
+
+<div class="plan-status-widget">
+    <div class="form-group">
+        <label>Год</label>
+        <select id="planStatusYearSelect" class="form-control" style="max-width: 200px;">
+            <?php foreach ($years as $year): ?>
+                <option value="<?= $year ?>"><?= $year ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+
+    <?php foreach ($years as $year): ?>
+        <?php
+            $plannedIds = $statusesByYear[$year]['planned'] ?? [];
+            $factIds = $statusesByYear[$year]['fact'] ?? [];
+        ?>
+        <div class="plan-status-year-block" data-year="<?= $year ?>" style="display: none;">
+            <div class="row">
+                <div class="col-md-6">
+                    <div style="margin-bottom: 10px;">
+                        <strong>Запланировано</strong><br>
+                        <a href="javascript:;" class="plan-status-select-all" data-year="<?= $year ?>" data-group="planned" data-checked="1">
+                            <i class="icon-check-square"></i> выбрать все
+                        </a>
+                        &nbsp;
+                        <a href="javascript:;" class="plan-status-select-all" data-year="<?= $year ?>" data-group="planned" data-checked="0">
+                            <i class="icon-square-o"></i> выберите ни одного
+                        </a>
+                    </div>
+                    <div style="max-height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 10px;">
+                        <?php foreach ($allPlans as $plan): ?>
+                            <div class="checkbox">
+                                <label style="font-weight: 500; cursor: pointer;">
+                                    <input type="checkbox"
+                                        class="plan-status-checkbox"
+                                        name="Vilage[plan_status_planned_<?= $year ?>][]"
+                                        value="<?= $plan->id ?>"
+                                        data-year="<?= $year ?>"
+                                        data-group="planned"
+                                        data-plan-id="<?= $plan->id ?>"
+                                        <?= in_array($plan->id, $plannedIds) ? 'checked' : '' ?>>
+                                    <?= e($plan->title) ?>
+                                </label>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div style="margin-bottom: 10px;">
+                        <strong>Выполнено (факт)</strong><br>
+                        <a href="javascript:;" class="plan-status-select-all" data-year="<?= $year ?>" data-group="fact" data-checked="1">
+                            <i class="icon-check-square"></i> выбрать все
+                        </a>
+                        &nbsp;
+                        <a href="javascript:;" class="plan-status-select-all" data-year="<?= $year ?>" data-group="fact" data-checked="0">
+                            <i class="icon-square-o"></i> выберите ни одного
+                        </a>
+                    </div>
+                    <div style="max-height: 350px; overflow-y: auto; border: 1px solid #ddd; padding: 10px;">
+                        <?php foreach ($allPlans as $plan): ?>
+                            <div class="checkbox">
+                                <label style="font-weight: 500; cursor: pointer;">
+                                    <input type="checkbox"
+                                        class="plan-status-checkbox"
+                                        name="Vilage[plan_status_fact_<?= $year ?>][]"
+                                        value="<?= $plan->id ?>"
+                                        data-year="<?= $year ?>"
+                                        data-group="fact"
+                                        data-plan-id="<?= $plan->id ?>"
+                                        <?= in_array($plan->id, $factIds) ? 'checked' : '' ?>>
+                                    <?= e($plan->title) ?>
+                                </label>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<script>
+(function () {
+    var widget = document.currentScript.closest('.plan-status-widget') ||
+        document.querySelectorAll('.plan-status-widget')[document.querySelectorAll('.plan-status-widget').length - 1];
+
+    var yearSelect = widget.querySelector('#planStatusYearSelect');
+
+    function showYear(year) {
+        var blocks = widget.querySelectorAll('.plan-status-year-block');
+        blocks.forEach(function (block) {
+            block.style.display = (block.getAttribute('data-year') === String(year)) ? 'block' : 'none';
+        });
+    }
+
+    yearSelect.addEventListener('change', function () {
+        showYear(this.value);
+    });
+
+    // Show the first year by default
+    showYear(yearSelect.value);
+
+    // Mutual exclusion: checking a box in one group unchecks the
+    // same plan_id in the opposite group, for the same year.
+    widget.addEventListener('change', function (e) {
+        if (!e.target.classList.contains('plan-status-checkbox')) {
+            return;
+        }
+        if (!e.target.checked) {
+            return;
+        }
+        var year = e.target.getAttribute('data-year');
+        var group = e.target.getAttribute('data-group');
+        var planId = e.target.getAttribute('data-plan-id');
+        var oppositeGroup = (group === 'planned') ? 'fact' : 'planned';
+
+        var opposite = widget.querySelector(
+            '.plan-status-checkbox[data-year="' + year + '"][data-group="' + oppositeGroup + '"][data-plan-id="' + planId + '"]'
+        );
+        if (opposite) {
+            opposite.checked = false;
+        }
+    });
+
+    // "Select all" / "select none" buttons
+    widget.querySelectorAll('.plan-status-select-all').forEach(function (link) {
+        link.addEventListener('click', function () {
+            var year = this.getAttribute('data-year');
+            var group = this.getAttribute('data-group');
+            var checked = this.getAttribute('data-checked') === '1';
+            var oppositeGroup = (group === 'planned') ? 'fact' : 'planned';
+
+            var boxes = widget.querySelectorAll(
+                '.plan-status-checkbox[data-year="' + year + '"][data-group="' + group + '"]'
+            );
+            boxes.forEach(function (cb) {
+                cb.checked = checked;
+                if (checked) {
+                    var planId = cb.getAttribute('data-plan-id');
+                    var opposite = widget.querySelector(
+                        '.plan-status-checkbox[data-year="' + year + '"][data-group="' + oppositeGroup + '"][data-plan-id="' + planId + '"]'
+                    );
+                    if (opposite) {
+                        opposite.checked = false;
+                    }
+                }
+            });
+        });
+    });
+})();
+</script>

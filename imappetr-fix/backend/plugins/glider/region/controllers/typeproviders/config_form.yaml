@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Type Provider
+
+# Model Form Field configuration
+form: $/glider/region/models/typeprovider/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\TypeProvider
+
+# Default redirect location
+defaultRedirect: glider/region/typeproviders
+
+# Create page
+create:
+    title: Create Type Provider
+    redirect: glider/region/typeproviders/update/:id
+    redirectClose: glider/region/typeproviders
+
+# Update page
+update:
+    title: Edit Type Provider
+    redirect: glider/region/typeproviders
+    redirectClose: glider/region/typeproviders
+
+# Preview page
+preview:
+    title: Preview Type Provider

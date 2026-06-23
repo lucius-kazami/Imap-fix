@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: AMC
+
+# Model Form Field configuration
+form: $/glider/region/models/ams/fields.yaml
+
+# Model Class name
+modelClass: Glider\Region\Models\Ams
+
+# Default redirect location
+defaultRedirect: glider/region/ams
+
+# Create page
+create:
+    title: Create AMC
+    redirect: glider/region/ams/update/:id
+    redirectClose: glider/region/ams
+
+# Update page
+update:
+    title: Edit AMC
+    redirect: glider/region/ams
+    redirectClose: glider/region/ams
+
+# Preview page
+preview:
+    title: Preview AMC

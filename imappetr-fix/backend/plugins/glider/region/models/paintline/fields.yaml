@@ -1,0 +1,19 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    title:
+        label: Название сети связи
+    description:
+        label: Описание
+        type: richeditor
+        span: full
+    line:
+        label: Покрытие сети
+        type: line
+    color:
+        lavel: Цвет
+        type: colorpicker
+        default: '#0000ff'
+        availableColors: ['#00ffff', '#000000', '#0000ff', '#ffffff', '#808080', '#ffff00', '#800000']

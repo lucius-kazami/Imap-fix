@@ -1,0 +1,34 @@
+{
+    "listeners": {
+        "*:80": {
+            "pass": "routes"
+        }
+    },
+
+    "routes": [
+        {
+            "match": {
+                "uri": "!/index.php"
+            },
+            "action": {
+                "share": "/workspace$uri",
+                "fallback": {
+                    "pass": "applications/laravel"
+                }
+            }
+        }
+    ],
+
+    "applications": {
+        "laravel": {
+            "type": "php",
+            "processes": {
+                "max": 30,
+                "spare": 10
+               },
+            "root": "/workspace",
+            "script": "index.php",
+            "index": "index.php"
+        }
+    }
+}

@@ -1,0 +1,166 @@
+1.0.2:
+    - 'Run table migrations'
+    - create_regions_table.php
+1.0.3:
+    - 'Add vilage'
+    - create_vilages_table.php
+1.0.4:
+    - 'Add category of persons'
+    - create_categoryofpersons_table.php
+1.0.5:
+    - 'Add persons'
+    - create_persons_table.php
+1.0.6:
+    - 'Add category of monument'
+    - create_category_of_monuments_table.php
+1.0.7:
+    - 'Add monuments'
+    - create_monuments_table.php
+1.0.8:
+    - 'Add genus'
+    - create_genus_table.php
+1.0.9:
+    - 'Add habitat'
+    - create_habitats_table.php
+1.0.10:
+    - 'Add catwgory of Genuses'
+    - create_category_of_genuses_table.php
+1.0.11:
+    - 'Add type provider'
+    - create_type_providers_table.php
+1.0.12:
+    - 'Add population'
+    - add_population_field_vilages_table.php
+1.0.13:
+    - 'Add type of communication'
+    - create_type_communications_table.php
+1.0.14:
+    - 'Add kato to region and vilage'
+    - update_regions_table.php
+    - update_vilages_table.php
+1.0.15:
+    - 'Add AMS'
+    - create_ams_table.php
+1.0.16:
+    - 'Add vilage ams table'
+    - create_vilage_ams_table.php
+1.0.17:
+    - 'Add plans table'
+    - create_plans_table.php
+1.0.22:
+    - 'Update vilage table'
+    - update_region_vilages_table.php
+1.0.23:
+    - 'Add vilage fact table'
+    - create_facts_table.php
+1.0.24:
+    - 'Add history table'
+    - create_newhistories_table.php
+1.0.25:
+    - 'Add web paint'
+    - create_paintwebs_table.php
+1.0.26:
+    - 'Add line paint'
+    - create_paintlines_table.php
+1.0.27:
+    - 'Upadate line paintlines. Add color field.'
+    - update_region_paintlines.php
+1.0.28:
+    - 'Add second 2023 plans.'
+    - update_region_vilages_plans.php
+1.0.29:
+    - 'Add second fact 2023 plans.'
+    - update_region_vilages_facts_plans.php
+1.0.30:
+    - 'Add micro-provide Table'
+    - create_microprovide_table.php
+1.0.31:
+    - 'Add villages line'
+    - create_vilages_line_table.php
+1.0.32:
+    - 'Drop table glider_region_category_of_genuses'
+    - builder_table_delete_glider_region_category_of_genuses.php
+1.0.33:
+    - 'Drop table glider_region_category_of_monuments'
+    - builder_table_delete_glider_region_category_of_monuments.php
+1.0.34:
+    - 'Drop table glider_region_categoryofpersons'
+    - builder_table_delete_glider_region_categoryofpersons.php
+1.0.35:
+    - 'Drop table glider_region_genus'
+    - builder_table_delete_glider_region_genus.php
+1.0.36:
+    - 'Drop table glider_region_genus_habitats'
+    - builder_table_delete_glider_region_genus_habitats.php
+1.0.37:
+    - 'Drop table glider_region_habitats'
+    - builder_table_delete_glider_region_habitats.php
+1.0.38:
+    - 'Drop table glider_region_habitats_region'
+    - builder_table_delete_glider_region_habitats_region.php
+1.0.39:
+    - 'Drop table glider_region_monuments'
+    - builder_table_delete_glider_region_monuments.php
+1.0.40:
+    - 'Drop table glider_region_monuments_vilage'
+    - builder_table_delete_glider_region_monuments_vilage.php
+1.0.41:
+    - 'Drop table glider_region_person_vilage'
+    - builder_table_delete_glider_region_person_vilage.php
+1.0.42:
+    - 'Drop table glider_region_persons'
+    - builder_table_delete_glider_region_persons.php
+1.0.43:
+    - 'Created table glider_region_oblasti'
+    - builder_table_create_glider_region_oblasti.php
+1.0.44:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs.php
+1.0.45:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_2.php
+1.0.46:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_3.php
+1.0.47:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_4.php
+1.0.48:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_5.php
+1.0.49:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_6.php
+1.0.50:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_7.php
+1.0.51:
+    - 'Drop table glider_region_oblasti'
+    - builder_table_delete_glider_region_oblasti.php
+1.0.52:
+    - 'Updated table glider_region_paintwebs'
+    - builder_table_update_glider_region_paintwebs_8.php
+1.0.53:
+    - 'Updated table glider_region_vilage_ams'
+    - builder_table_update_glider_region_vilage_ams.php
+1.0.54:
+    - 'Created table glider_region_villages_plans2023'
+    - builder_table_create_glider_region_villages_plans2023.php
+1.0.55:
+    - 'Created table glider_region_facts_plans2023'
+    - builder_table_create_glider_region_facts_plans2023.php
+1.0.56:
+    - 'Created table glider_region_villages_plans2024'
+    - builder_table_create_glider_region_villages_plans2024.php
+1.0.57:
+    - 'Created table glider_region_facts_plans2024'
+    - builder_table_create_glider_region_facts_plans2024.php
+1.0.58:
+    - 'Updated table glider_region_microprovide'
+    - builder_table_update_glider_region_microprovide.php
+1.0.59:
+    - 'Updated table glider_region_vilages_lines'
+    - builder_table_update_glider_region_vilages_lines.php
+1.0.60:
+    - 'Add vilage plan status table'
+    - builder_table_create_glider_region_vilage_plan_status.php

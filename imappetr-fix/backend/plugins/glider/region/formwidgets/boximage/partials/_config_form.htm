@@ -1,0 +1,41 @@
+<div class="fileupload-config-form">
+    <?= Form::open() ?>
+
+        <div class="file-upload-modal-image-header">
+            <button type="button" class="close" data-dismiss="popup">&times;</button>
+            <img
+                src="<?= $thumbUrl ?>"
+                class="img-responsive center-block"
+                alt=""
+            />
+        </div>
+
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Название</label>
+                <input
+                    type="text"
+                    name="title"
+                    class="form-control"
+                    value="<?= e($title) ?>"
+                    placeholder="Название"
+                    />
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button
+                type="submit"
+                class="btn btn-primary"
+                data-request="<?= $configSaveHandler ?>"
+                data-popup-load-indicator>
+                <?= e(trans('backend::lang.form.add')) ?>
+            </button>
+            <button
+                type="button"
+                class="btn btn-default"
+                data-dismiss="popup">
+                <?= e(trans('backend::lang.form.cancel')) ?>
+            </button>
+        </div>
+    <?= Form::close() ?>
+</div>

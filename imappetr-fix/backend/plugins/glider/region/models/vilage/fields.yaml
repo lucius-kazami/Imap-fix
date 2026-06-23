@@ -1,0 +1,63 @@
+tabs:
+    fields:
+        name:
+            label: Название
+            tab: Информация
+            span: left
+            type: text
+        region:
+            label: Район
+            type: relation
+            nameFrom: title
+            tab: Информация
+            span: right
+        kato:
+            label: КАТО
+            type: number
+            tab: Информация
+            span: left
+        population:
+            label: Население
+            tab: Информация
+            type: number
+            span: right
+        coordinate:
+            label: 'Укажите место на карте'
+            tab: Информация
+            type: coordplace
+        providers:
+            label: 'Типы подключения'
+            type: partial
+            path: field_providers
+            tab: 'Типы подключения'
+        history:
+            label: История
+            type: richeditor
+            tab: История
+        toponimika:
+            label: Топонимика
+            type: richeditor
+            tab: История
+        comment:
+            label: Комментарий
+            size: ''
+            span: auto
+            type: richeditor
+            tab: История
+        images:
+            type: repeater
+            label: Фотогалерея
+            prompt: 'добавить новое фото'
+            tab: История
+            form:
+                fields:
+                    image:
+                        label: Фото
+                        type: boximage
+                        inRepeater: true
+                        imageWidth: 200
+                        imageHeight: 200
+        imagebox_fix:
+            type: imagebox
+            hidden: true
+            tab: Разное

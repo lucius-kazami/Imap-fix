@@ -1,0 +1,13 @@
+# ===================================
+#  List Column Definitions
+# ===================================
+
+columns:
+    title:
+          label: Регион
+          searchable: true
+    kato:
+        label: КАТО
+        searchable: true
+#    updated_at:
+#        label: Дата обновления

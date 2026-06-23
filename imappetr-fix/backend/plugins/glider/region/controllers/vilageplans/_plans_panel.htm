@@ -1,0 +1,263 @@
+<?php if (!$selectedVilage): ?>
+    <div style="color: #999; padding: 40px; text-align: center;">
+        Выберите населённый пункт из списка слева
+    </div>
+<?php else: ?>
+
+<style>
+.plans-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.plans-panel-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+.year-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.year-tab {
+    padding: 6px 18px;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    background: #fff;
+    transition: all 0.15s;
+}
+.year-tab.active {
+    background: #1a73e8;
+    color: #fff;
+    border-color: #1a73e8;
+}
+.year-block {
+    display: none;
+}
+.year-block.active {
+    display: block;
+}
+.plan-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+.plan-col-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+.plan-col-actions {
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+.plan-col-actions a {
+    color: #1a73e8;
+    cursor: pointer;
+    margin-right: 10px;
+}
+.plan-checklist {
+    max-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 10px 14px;
+    background: #fff;
+}
+.plan-checklist .checkbox label {
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 0;
+}
+.save-bar {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+}
+</style>
+
+<div class="plans-panel-header">
+    <h3><?= e($selectedVilage->name) ?></h3>
+    <?php if ($selectedVilage->region): ?>
+        <span style="color:#999; font-size:13px;"><?= e($selectedVilage->region->name) ?></span>
+    <?php endif ?>
+</div>
+
+<div class="year-tabs" id="yearTabs-<?= $selectedVilage->id ?>">
+    <?php foreach ($years as $i => $year): ?>
+        <div class="year-tab <?= $i === 0 ? 'active' : '' ?>"
+             data-year="<?= $year ?>">
+            <?= $year ?>
+        </div>
+    <?php endforeach ?>
+</div>
+
+<form id="plansForm-<?= $selectedVilage->id ?>">
+    <input type="hidden" name="vilage_id" value="<?= $selectedVilage->id ?>">
+
+    <?php foreach ($years as $i => $year):
+        $plannedIds = $statusesByYear[$year]['planned'] ?? [];
+        $factIds    = $statusesByYear[$year]['fact'] ?? [];
+    ?>
+        <div class="year-block <?= $i === 0 ? 'active' : '' ?>"
+             data-year="<?= $year ?>">
+
+            <div class="plan-columns">
+                <div>
+                    <div class="plan-col-title">Запланировано</div>
+                    <div class="plan-col-actions">
+                        <a class="ps-select-all" data-year="<?= $year ?>" data-group="planned" data-val="1">
+                            ✔ выбрать все
+                        </a>
+                        <a class="ps-select-all" data-year="<?= $year ?>" data-group="planned" data-val="0">
+                            ✕ снять все
+                        </a>
+                    </div>
+                    <div class="plan-checklist">
+                        <?php foreach ($allPlans as $plan): ?>
+                            <div class="checkbox">
+                                <label>
+                                    <input type="checkbox"
+                                        class="ps-cb"
+                                        name="plan_status_planned_<?= $year ?>[]"
+                                        value="<?= $plan->id ?>"
+                                        data-year="<?= $year ?>"
+                                        data-group="planned"
+                                        data-plan-id="<?= $plan->id ?>"
+                                        <?= in_array($plan->id, $plannedIds) ? 'checked' : '' ?>>
+                                    <?= e($plan->title) ?>
+                                </label>
+                            </div>
+                        <?php endforeach ?>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="plan-col-title">Выполнено (факт)</div>
+                    <div class="plan-col-actions">
+                        <a class="ps-select-all" data-year="<?= $year ?>" data-group="fact" data-val="1">
+                            ✔ выбрать все
+                        </a>
+                        <a class="ps-select-all" data-year="<?= $year ?>" data-group="fact" data-val="0">
+                            ✕ снять все
+                        </a>
+                    </div>
+                    <div class="plan-checklist">
+                        <?php foreach ($allPlans as $plan): ?>
+                            <div class="checkbox">
+                                <label>
+                                    <input type="checkbox"
+                                        class="ps-cb"
+                                        name="plan_status_fact_<?= $year ?>[]"
+                                        value="<?= $plan->id ?>"
+                                        data-year="<?= $year ?>"
+                                        data-group="fact"
+                                        data-plan-id="<?= $plan->id ?>"
+                                        <?= in_array($plan->id, $factIds) ? 'checked' : '' ?>>
+                                    <?= e($plan->title) ?>
+                                </label>
+                            </div>
+                        <?php endforeach ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <?php endforeach ?>
+
+    <div class="save-bar">
+        <button type="button"
+                class="btn btn-primary"
+                id="savePlansBtn-<?= $selectedVilage->id ?>">
+            Сохранить
+        </button>
+        <span class="btn-text" style="margin-left: 12px; font-size: 13px; color: #999;">
+            Сохранение применяется ко всем годам сразу
+        </span>
+    </div>
+</form>
+
+<script>
+(function () {
+    var vid     = <?= $selectedVilage->id ?>;
+    var tabs    = document.getElementById('yearTabs-' + vid);
+    var form    = document.getElementById('plansForm-' + vid);
+    var saveBtn = document.getElementById('savePlansBtn-' + vid);
+
+    if (!tabs || !form) return;
+
+    // ── Переключение вкладок годов ──
+    tabs.addEventListener('click', function (e) {
+        var tab = e.target.closest('.year-tab');
+        if (!tab) return;
+        var year = tab.getAttribute('data-year');
+
+        tabs.querySelectorAll('.year-tab').forEach(function (t) { t.classList.remove('active'); });
+        tab.classList.add('active');
+
+        form.querySelectorAll('.year-block').forEach(function (b) {
+            b.classList.toggle('active', b.getAttribute('data-year') === year);
+        });
+    });
+
+    // ── Взаимоисключение: план ↔ факт ──
+    form.addEventListener('change', function (e) {
+        var cb = e.target;
+        if (!cb.classList.contains('ps-cb') || !cb.checked) return;
+        var year    = cb.getAttribute('data-year');
+        var planId  = cb.getAttribute('data-plan-id');
+        var group   = cb.getAttribute('data-group');
+        var opposite = group === 'planned' ? 'fact' : 'planned';
+        var opp = form.querySelector(
+            '.ps-cb[data-year="' + year + '"][data-group="' + opposite + '"][data-plan-id="' + planId + '"]'
+        );
+        if (opp) opp.checked = false;
+    });
+
+    // ── Выбрать всё / снять всё ──
+    form.querySelectorAll('.ps-select-all').forEach(function (link) {
+        link.addEventListener('click', function () {
+            var year     = this.getAttribute('data-year');
+            var group    = this.getAttribute('data-group');
+            var val      = this.getAttribute('data-val') === '1';
+            var opposite = group === 'planned' ? 'fact' : 'planned';
+
+            form.querySelectorAll('.ps-cb[data-year="' + year + '"][data-group="' + group + '"]')
+                .forEach(function (cb) {
+                    cb.checked = val;
+                    if (val) {
+                        var planId = cb.getAttribute('data-plan-id');
+                        var opp = form.querySelector(
+                            '.ps-cb[data-year="' + year + '"][data-group="' + opposite + '"][data-plan-id="' + planId + '"]'
+                        );
+                        if (opp) opp.checked = false;
+                    }
+                });
+        });
+    });
+
+    // ── Сохранение через OctoberCMS AJAX ──
+    saveBtn.addEventListener('click', function () {
+        // Сериализуем форму стандартным способом — OctoberCMS понимает это корректно
+        var formData = $(form).serializeArray();
+
+        // Добавляем vilage_id на случай если hidden input не попал
+        formData.push({ name: 'vilage_id', value: vid });
+
+        $.request('onSavePlans', {
+            data: $.param(formData, true),
+            update: { 'plans_panel': '#plans-panel' },
+            loading: $.oc.stripeLoadIndicator
+        });
+    });
+})();
+</script>
+
+<?php endif ?>

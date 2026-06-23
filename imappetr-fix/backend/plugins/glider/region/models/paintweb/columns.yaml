@@ -1,0 +1,5 @@
+columns:
+    title:
+        label: 'Покрытие сети'
+        type: text
+        searchable: true

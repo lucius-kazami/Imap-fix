@@ -1,0 +1,35 @@
+{% set vilages = __SELF__.vilages %}
+
+{% if jvilage %}
+<button class="form-control dropdown-toggle w-100 text-left" type="button" id="dropdownMenuButtonVilage"
+        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    {{ jvilage }}
+</button>
+
+{% else %}
+<button class="form-control dropdown-toggle w-100 text-left" type="button" id="dropdownMenuButtonVilage"
+        data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    {{ 'Сельский округ'|_ }}
+</button>
+{% endif %}
+
+{% if vilages %}
+<div class="dropdown-menu w-100" aria-labelledby="dropdownMenuButtonVilage">
+    {% for vilage in vilages %}
+        <a class="dropdown-item" href="#" data-request-data="vilage: {{ vilage.id }}
+{% if region.id %}
+   , region: {{ region.id }}
+{% endif %}
+"
+           data-request="onVilageSelect"
+           data-request-update="regionListTab: '#home', personListTab: '#profile',
+           regionDropList: '#dropdownMenuButtonRegion', vilageDropList: '#dropVilage',  personListTab: '#profile',
+           map: '#map_cnt', monuments: '#contact'">{{ vilage.name }}</a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="dropdown-menu w-100" aria-labelledby="dropdownMenuButtonVilage">
+    <a class="dropdown-item" href="#">{{ 'Нет данных'|_ }}</a>
+</div>
+{% endif %}
+								

@@ -1,0 +1,48 @@
+{% set regions = __SELF__.regions %}
+
+
+
+{% if jregion %}
+
+    {{ jregion }}
+
+{% else %}
+
+<button class="form-control dropdown-toggle w-100 text-left" type="button" id="dropdownMenuButtonRegion"  data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> {{ 'Район'|_ }} </button>
+
+{% endif %}
+
+
+
+{% if regions %}
+
+<div class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton">
+
+    {% for region in regions %}
+
+    <a class="dropdown-item" href="#" data-request-data="region: {{ region.id }}"
+       data-request="onRegionSelect"
+       data-request-update="regionDropList: '#dropdownMenuButtonRegion',
+       vilageDropList: '#dropVilage',
+        regionListTab: '#home', personListTab: '#profile', map: '#map_cnt', monuments: '#contact'">{{ region.title }}</a>
+
+    {% endfor %}
+
+    <a class="dropdown-item" href="#" data-request-data="region: 0"
+       data-request="onPersoninfo"
+       data-request-update="regionDropList: '#dropdownMenuButtonRegion',
+       vilageDropList: '#dropVilage',
+        regionListTab: '#home', personListTab: '#profile', map: '#map_cnt', monuments: '#contact'">Показать все</a>
+
+
+</div>
+
+{% else %}
+
+<div class="dropdown-menu w-100" aria-labelledby="dropdownMenuButton">
+
+    <a class="dropdown-item" href="#">{{ 'Нет данных'|_ }}</a>
+
+</div>
+
+{% endif %}

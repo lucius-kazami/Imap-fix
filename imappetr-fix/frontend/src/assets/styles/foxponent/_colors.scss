@@ -1,0 +1,180 @@
+:root {
+	/* Base colors */
+	--color-black: #000;
+	--color-white: #FFF;
+
+	--color-white-def: #fff;
+
+	--color-base: var(--color-primary-dark);
+	--color-back: #FFFBF4;
+	--color-back-medium: color-mix(in srgb, var(--color-back), var(--color-base) 10%);
+	--color-border: color-mix(in srgb, var(--color-base), transparent 85%);
+
+	/* Primary palette: forest-summer */
+	--color-primary: #4F4E24; /* base forest-summer */
+	--color-primary-alt: #8EB87D;
+	--color-primary-light: #AEC8A4; /* light forest-summer */
+	--color-primary-light2: #E7EFC7; /* light2 forest-summer */
+	--color-primary-dark: #2E2D18; /* deep forest-summer */
+	--color-primary-dark2: #1a190a; /* deep2 forest-summer */
+	--color-primary-alpha: color-mix(in srgb, #4F4E24, transparent 90%);
+	
+	/* Secondary palette: gold */
+	--color-secondary: #d4af37; /* base gold */
+	--color-secondary-light: #f5d76e; /* light gold */
+	--color-secondary-light2: #FFFBF4; /* light2 gold */
+	--color-secondary-dark: #b08c2f; /* deep gold */
+
+	/* Tertiary palette: ruby */
+	--color-tertiary: #c2183a; /* base ruby */
+	--color-tertiary-light: #f06277; /* light ruby */
+	--color-tertiary-dark: #8c102b; /* deep ruby */
+
+
+	/* Gold surface effects for fills / backgrounds */
+	--color-gold-flat: #d4af37;
+	--color-gold-soft: linear-gradient(
+		135deg,
+		#f8e9a1 0%,
+		#d4af37 35%,
+		#b08c2f 65%,
+		#f5d76e 100%
+	);
+	--color-gold-contrast: linear-gradient(
+		120deg,
+		#fdf6c3 0%,
+		#d4af37 20%,
+		#8b6b1f 45%,
+		#f5d76e 70%,
+		#3f2a07 100%
+	);
+	--color-gold-brushed: linear-gradient(
+		90deg,
+		#d4af37 0%,
+		#f1d27a 8%,
+		#b08c2f 16%,
+		#d4af37 24%,
+		#f1d27a 32%,
+		#b08c2f 40%,
+		#d4af37 48%,
+		#f1d27a 56%,
+		#b08c2f 64%,
+		#d4af37 72%,
+		#f1d27a 80%,
+		#b08c2f 88%,
+		#d4af37 100%
+	);
+
+	/* Jade (secondary) surface effects for fills / backgrounds */
+	--color-jade-flat: #00a86b;
+	--color-jade-soft: linear-gradient(
+		135deg,
+		#6ff2bf 0%,
+		#00a86b 35%,
+		#007a4d 65%,
+		#3fd6a4 100%
+	);
+	--color-jade-contrast: linear-gradient(
+		120deg,
+		#c9ffe0 0%,
+		#00a86b 20%,
+		#00523a 45%,
+		#3fd6a4 70%,
+		#002419 100%
+	);
+	--color-jade-brushed: linear-gradient(
+		90deg,
+		#00a86b 0%,
+		#3fd6a4 8%,
+		#007a4d 16%,
+		#00a86b 24%,
+		#3fd6a4 32%,
+		#007a4d 40%,
+		#00a86b 48%,
+		#3fd6a4 56%,
+		#007a4d 64%,
+		#00a86b 72%,
+		#3fd6a4 80%,
+		#007a4d 88%,
+		#00a86b 100%
+	);
+
+	/* Ruby (tertiary) surface effects for fills / backgrounds */
+	--color-ruby-flat: #c2183a;
+	--color-ruby-soft: linear-gradient(
+		135deg,
+		#ffb7c4 0%,
+		#e53956 30%,
+		#c2183a 60%,
+		#f06277 100%
+	);
+	--color-ruby-contrast: linear-gradient(
+		120deg,
+		#ffe4ea 0%,
+		#e53956 20%,
+		#8c102b 45%,
+		#f06277 70%,
+		#3b020b 100%
+	);
+	--color-ruby-brushed: linear-gradient(
+		90deg,
+		#c2183a 0%,
+		#f06277 8%,
+		#8c102b 16%,
+		#c2183a 24%,
+		#f06277 32%,
+		#8c102b 40%,
+		#c2183a 48%,
+		#f06277 56%,
+		#8c102b 64%,
+		#c2183a 72%,
+		#f06277 80%,
+		#8c102b 88%,
+		#c2183a 100%
+	);
+
+	/* Border colors - using color-mix */
+	--color-border: color-mix(in srgb, var(--color-base), transparent 85%);
+	--color-border-alpha: color-mix(in srgb, var(--color-base), transparent 80%);
+	--color-border-light: color-mix(in srgb, var(--color-base), transparent 90%);
+
+	/* Background colors - using color-mix */
+	--color-bg-transparent: transparent;
+	--color-bg-overlay-dark: color-mix(in srgb, var(--color-black), transparent 80%);
+	--color-bg-overlay: color-mix(in srgb, var(--color-base), transparent 90%);
+	--color-bg-overlay-medium: color-mix(in srgb, var(--color-base), transparent 80%);
+	--color-bg-panel: color-mix(in srgb, #1e1e1e, transparent 5%);
+	--color-bg-panel-dark: color-mix(in srgb, #141414, transparent 5%);
+
+	/* Shadow colors - using color-mix */
+	--color-shadow: color-mix(in srgb, var(--color-black), transparent 80%);
+	--color-shadow-medium: color-mix(in srgb, var(--color-black), transparent 70%);
+	--color-shadow-strong: color-mix(in srgb, var(--color-black), transparent 50%);
+
+	/* Specialized colors - using color-mix */
+	--color-scrollbar: color-mix(in srgb, var(--color-base), transparent 70%);
+	--color-text-muted: color-mix(in srgb, var(--color-base), transparent 30%);
+	--color-text-placeholder: color-mix(in srgb, var(--color-base), transparent 50%);
+	--color-text-disabled: color-mix(in srgb, var(--color-base), transparent 80%);
+
+	/* Button colors - using color-mix */
+	--color-btn-secondary: color-mix(in srgb, #646464, transparent 70%);
+	--color-btn-secondary-border: color-mix(in srgb, #969696, transparent 60%);
+
+	/* Range colors - reusing existing */
+	--color-range-disabled-bg: #ccc;
+	--color-range-disabled-border: #999;
+}
+[data-theme=dark]:root {
+	/* Base colors */
+	--color-black: #fff;
+	--color-white: #131313;
+
+	--color-base: var(--color-primary-light);
+	--color-back: #1a1814;
+
+	--color-primary-light: #73876b;
+	--color-primary-light2: #3c4127;
+	--color-primary-dark: #2E2D18;
+	--color-primary-dark2: #1a190a;
+}

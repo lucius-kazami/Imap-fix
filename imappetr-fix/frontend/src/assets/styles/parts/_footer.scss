@@ -1,0 +1,51 @@
+.footer {
+	background: var(--color-primary-dark);
+	color: #fff;
+	padding-top: 6.25em;
+	padding-bottom: 3.25em;
+	margin-top: auto;
+	.footer-top {
+		margin-bottom: 4em;
+	}
+	.footer-bottom {
+		background: var(--color-primary-light);
+		color: var(--color-primary-dark);
+		padding: 1.5em 2em;
+		border-radius: 1em;
+	}
+	.devby {
+		text-align: right;
+		display: none;
+	}
+	.brand {
+		max-height: 5em;
+		.brand-in {
+			.brand-name {
+				color: #fff;
+			}
+			.brand-image {
+				.brand-logo {
+					&.img-svg {
+						path,
+						circle {
+							fill: #fff;
+						}
+					}
+				}
+			}
+		}
+	}
+	.footer-nav {
+		.navbar-nav {
+			.nav-item {
+				padding: 0.25em 0;
+				.nav-link {
+					color: var(--color-primary-light);
+					&:hover {
+						color: #fff;
+					}
+				}
+			}
+		}
+	}
+}

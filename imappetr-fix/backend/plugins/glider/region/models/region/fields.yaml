@@ -1,0 +1,20 @@
+# ===================================
+#  Form Field Definitions
+# ===================================
+
+fields:
+    title:
+        label: Регион
+    kato:
+        label: КАТО
+        type: number
+        span: left
+    description:
+        label: Описание
+        type: richeditor
+        span: full
+    coordinates:
+        label: Карта
+        type: coords
+
+

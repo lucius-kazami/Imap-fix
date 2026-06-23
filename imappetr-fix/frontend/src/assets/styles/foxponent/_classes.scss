@@ -1,0 +1,378 @@
+@use '../vars' as *;
+
+@use 'sass:meta';
+@use '../vars' as *;
+
+$justifications: (
+	start: flex-start,
+	end: flex-end,
+	center: center,
+	between: space-between,
+	around: space-around,
+	evenly: space-evenly
+);
+@each $justify, $justify-value in $justifications {
+	.justify-content-#{$justify} {
+		justify-content: #{$justify-value};
+	}
+	.align-items-#{$justify} {
+		align-items: #{$justify-value};
+	}
+}
+@each $justify, $justify-value in $justifications {
+	@each $grid, $grid-width in $grids {
+		.justify-content-#{$grid}-#{$justify} {
+			@media (min-width: $grid-width) {
+				justify-content: #{$justify-value};
+			}
+		}
+		.align-items-#{$grid}-#{$justify} {
+			@media (min-width: $grid-width) {
+				align-items: #{$justify-value};
+			}
+		}
+	}
+}
+
+$display-values: (
+	none: none,
+	inline: inline,
+	inline-block: inline-block,
+	block: block,
+	grid: grid,
+	inline-grid: inline-grid,
+	table: table,
+	table-cell: table-cell,
+	table-row: table-row,
+	flex: flex,
+	inline-flex: inline-flex
+);
+@each $display, $display-value in $display-values {
+	.d-#{$display} {
+		display: #{$display-value};
+	}
+	
+	@each $grid, $grid-width in $grids {
+		.d-#{$grid}-#{$display} {
+			@media (min-width: $grid-width) {
+				display: #{$display-value};
+			}
+		}
+	}
+}
+
+$flex-directions: (
+	row: row,
+	row-reverse: row-reverse,
+	column: column,
+	column-reverse: column-reverse
+);
+@each $direction, $direction-value in $flex-directions {
+	.flex-#{$direction} {
+		flex-direction: #{$direction-value};
+	}
+	@each $grid, $grid-width in $grids {
+		.flex-#{$grid}-#{$direction} {
+			@media (min-width: $grid-width) {
+				flex-direction: #{$direction-value};
+			}
+		}
+	}
+}
+
+.invisible {
+	position: absolute;
+	z-index: 11;
+	width: 100%;
+	height: 100%;
+	left: 0;
+	top: 0;
+	opacity: 0;
+}
+
+.text-icon {
+	transform: translateY(0.1em);
+	display: inline-flex;
+	&.text-icon-l {
+		margin-right: 0.5em;
+	}
+	&.text-icon-r {
+		margin-left: 0.5em;
+	}
+}
+
+.text-gray {
+	color: var(--color-base-light);
+}
+
+.text-big {
+	font-size: 1.5em;
+}
+.text-small {
+	font-size: 0.75em;
+}
+
+@each $grid, $grid-width in $grids {
+	.text-#{$grid}-big {
+		@media (min-width: $grid-width) {
+			font-size: 1.5em;
+		}
+	}
+	.text-#{$grid}-small {
+		@media (min-width: $grid-width) {
+			font-size: 0.75em;
+		}
+	}
+}
+
+
+// Space utilities for grid
+$space-values: (
+	z0: 0,
+	z025: 0.25rem,
+	z05: 0.5rem,
+	z075: 0.75rem,
+	1: 1rem,
+	2: 2rem,
+	3: 3rem
+);
+
+// Generate space classes
+@each $size, $value in $space-values {
+	.space-#{$size} {
+		--space-col-h: #{$value};
+	}
+	
+	// Responsive space classes
+	@each $grid, $grid-width in $grids {
+		.space-#{$grid}-#{$size} {
+			@media (min-width: $grid-width) {
+				--space-col-h: #{$value};
+			}
+		}
+	}
+}
+
+// Margin utilities
+$margin-values: (
+	z0: 0,
+	z025: 0.25rem,
+	z05: 0.5rem,
+	z075: 0.75rem,
+	1: 1rem,
+	2: 2rem,
+	3: 3rem,
+	4: 4rem,
+	5: 5rem,
+	6: 6rem,
+	7: 7rem,
+	8: 8rem,
+	9: 9rem,
+	10: 10rem,
+	a: auto
+);
+
+$margin-directions: (
+	m: margin,
+	mt: margin-top,
+	mr: margin-right,
+	mb: margin-bottom,
+	ml: margin-left,
+	mx: (margin-left, margin-right),
+	my: (margin-top, margin-bottom)
+);
+
+// Generate margin classes
+@each $property, $css-property in $margin-directions {
+	@each $size, $value in $margin-values {
+		.#{$property}-#{$size} {
+			@if meta.type-of($css-property) == list {
+				@each $prop in $css-property {
+					#{$prop}: #{$value};
+				}
+			} @else {
+				#{$css-property}: #{$value};
+			}
+		}
+		
+		// Responsive margin classes
+		@each $grid, $grid-width in $grids {
+			.#{$property}-#{$grid}-#{$size} {
+				@media (min-width: $grid-width) {
+					@if meta.type-of($css-property) == list {
+						@each $prop in $css-property {
+							#{$prop}: #{$value};
+						}
+					} @else {
+						#{$css-property}: #{$value};
+					}
+				}
+			}
+		}
+	}
+}
+
+// Padding utilities
+$padding-directions: (
+	p: padding,
+	pt: padding-top,
+	pr: padding-right,
+	pb: padding-bottom,
+	pl: padding-left,
+	px: (padding-left, padding-right),
+	py: (padding-top, padding-bottom)
+);
+
+// Generate padding classes
+@each $property, $css-property in $padding-directions {
+	@each $size, $value in $margin-values {
+		@if $size != 'a' { // padding doesn't support auto
+			.#{$property}-#{$size} {
+				@if meta.type-of($css-property) == list {
+					@each $prop in $css-property {
+						#{$prop}: #{$value};
+					}
+				} @else {
+					#{$css-property}: #{$value};
+				}
+			}
+			
+			// Responsive padding classes
+			@each $grid, $grid-width in $grids {
+				.#{$property}-#{$grid}-#{$size} {
+					@media (min-width: $grid-width) {
+						@if meta.type-of($css-property) == list {
+							@each $prop in $css-property {
+								#{$prop}: #{$value};
+							}
+						} @else {
+							#{$css-property}: #{$value};
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// Text alignment utilities
+$text-alignments: (
+	left: left,
+	right: right,
+	center: center,
+	justify: justify,
+	start: start,
+	end: end
+);
+
+// Generate text alignment classes
+@each $alignment, $value in $text-alignments {
+	.text-#{$alignment} {
+		text-align: #{$value};
+	}
+	
+	// Responsive text alignment classes
+	@each $grid, $grid-width in $grids {
+		.text-#{$grid}-#{$alignment} {
+			@media (min-width: $grid-width) {
+				text-align: #{$value};
+			}
+		}
+	}
+}
+
+.color-second {
+	color: var(--color-2);
+}
+.color-prim {
+	color: var(--color-1);
+}
+
+.text-uppercase {
+	text-transform: uppercase;
+}
+
+.text-bold {
+	font-weight: 800;
+}
+
+.border-r {
+	border-radius: var(--border-radius);
+}
+
+.w-100 {
+	width: 100%;
+}
+
+// Hidden utility classes for different breakpoints
+
+.hide {
+	display: none !important;
+}
+.hidden {
+	display: none !important;
+}
+@each $grid, $grid-width in $grids {
+	.hidden-#{$grid} {
+		@media (min-width: $grid-width) {
+			display: none !important;
+		}
+	}
+}
+@each $grid, $grid-width in $grids {
+	.hide-#{$grid} {
+		@media (max-width: $grid-width) {
+			display: none !important;
+		}
+	}
+}
+
+.flex-1 {
+	flex: 1;
+}
+
+// Height utilities
+// numeric sizes from 1 to 8, using em units to match existing .height-5
+$height-values: (
+	1: 1em,
+	2: 2em,
+	3: 3em,
+	4: 4em,
+	5: 5em,
+	6: 6em,
+	7: 7em,
+	8: 8em
+);
+
+@each $size, $value in $height-values {
+	.height-#{$size} {
+		height: #{$value};
+	}
+	@each $grid, $grid-width in $grids {
+		.height-#{$grid}-#{$size} {
+			@media (min-width: $grid-width) {
+				height: #{$value};
+			}
+		}
+	}
+}
+
+.text-small {
+	font-size: 0.75em;
+}
+
+.img-fluid {
+	max-width: 100%;
+}
+
+.ml-auto {
+	margin-left: auto;
+}
+
+.column {
+	display: block;
+	gap: 1em;
+}
+.column-2 {
+	column-count: 2;
+}

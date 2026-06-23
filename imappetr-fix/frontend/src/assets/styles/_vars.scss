@@ -1,0 +1,30 @@
+$grid-S: 368px;
+$grid-SM: 576px;
+$grid-MD: 768px;
+$grid-LG: 992px;
+$grid-XL: 1200px;
+$grid-XXL: 1400px;
+$grid-XXXL: 1512px;
+
+$grid-SM-min: $grid-SM + 1;
+$grid-MD-min: $grid-MD + 1;
+$grid-LG-min: $grid-LG + 1;
+$grid-XL-min: $grid-XL + 1;
+$grid-XXL-min: $grid-XXL + 1;
+$grid-XXXL-min: $grid-XXXL + 1;
+
+$col-count: 12;
+$col-width: 8.333333%;
+$col-auto: auto;
+
+$coco: 12px;
+
+$grids: (
+	s: $grid-S,
+	sm: $grid-SM,
+	md: $grid-MD,
+	lg: $grid-LG,
+	xl: $grid-XL,
+	xxl: $grid-XXL,
+	xxxl: $grid-XXXL
+);
